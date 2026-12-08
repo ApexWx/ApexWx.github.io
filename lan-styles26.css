@@ -651,3 +651,17 @@ img {
 .astro-details[open] .astro-summary {
     margin-bottom: 5px;
 }
+
+/* PA Weekly Outlook daily bullet lists */
+#pa-weekly-outlook-container ul {
+  margin-bottom: 1.5em;
+  padding-left: 1.5em;
+}
+
+#pa-weekly-outlook-container ul li {
+  margin-bottom: 1em;
+}
+
+#pa-weekly-outlook-container ul li:last-child {
+  margin-bottom: 0;
+}
