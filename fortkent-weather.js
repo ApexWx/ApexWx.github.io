@@ -696,6 +696,7 @@ function renderAstroData(data) {
       `)
       .join("");
   }
+  }
 
 // Astronomy Loader (Exact Fort Kent 47.2558° N, -68.5946° W Engine)
 async function loadFortKentAstroData() {
