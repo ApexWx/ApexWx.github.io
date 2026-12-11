@@ -454,13 +454,29 @@ function calculateLancasterAstroData(dateStr, timeZone) {
     else curPhaseDisplay = `🌘 Waning Crescent (${illumPct}%)`;
 
     const upcoming = allPhases
-        .filter(p => p.ts > now.getTime())
-        .slice(0, 4)
-        .map(p => ({
-            emoji: p.emoji,
-            date: p.dateObj.toLocaleDateString("en-US", { timeZone, month: "short", day: "numeric" }),
-            name: p.name
-        }));
+  .filter(p => p.ts > now.getTime())
+  .slice(0, 4)
+  .map(p => {
+    const phaseOffsetPart = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      timeZoneName: "longOffset"
+    }).formatToParts(p.dateObj).find(part => part.type === "timeZoneName")?.value || "GMT-05:00";
+    const phaseTzOffset = parseInt(phaseOffsetPart.replace("GMT", "").split(":")[0], 10) || -5;
+    const phaseTzName = phaseTzOffset === -4 ? "EDT" : "EST";
+
+    const timeStr = p.dateObj.toLocaleTimeString("en-US", {
+      timeZone,
+      hour: "numeric",
+      minute: "2-digit"
+    });
+
+    return {
+      emoji: p.emoji,
+      date: p.dateObj.toLocaleDateString("en-US", { timeZone, month: "short", day: "numeric" }),
+      name: p.name,
+      time: `${timeStr} ${phaseTzName}`
+    };
+  });
 
     // --- 3. High-Precision Topocentric Meeus Moonrise & Moonset ---
     function getMoonAlt(utcMs) {
@@ -588,16 +604,17 @@ function renderLancasterAstroData(data) {
         if (el) el.textContent = value;
     }
 
-    const moonGrid = document.getElementById('moon-phase-grid');
+const moonGrid = document.getElementById("moon-phase-grid");
     if (moonGrid && Array.isArray(data.upcoming_phases) && data.upcoming_phases.length > 0) {
         moonGrid.innerHTML = data.upcoming_phases
-            .map(phase => `
+            .map(item => `
                 <div class="moon-phase-item">
-                    ${phase.emoji} <strong>${phase.date}</strong><br>
-                    ${phase.name}
+                    ${item.emoji} <strong>${item.date}</strong><br>
+                    ${item.name}
+                    ${item.time ? `<span class="metric" style="font-size: 12px;">${item.time}</span>` : ""}
                 </div>
             `)
-            .join('');
+            .join("");
     }
 }
 
