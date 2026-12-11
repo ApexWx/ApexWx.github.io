@@ -135,7 +135,7 @@
         color: #333;
         margin-top: 6px;
         line-height: 1.4;
-        background: rgba(255, 255, 255, 0.75);
+        background: rgba(255, 255, 255, 0.75); 
         padding: 4px 8px;
         border-radius: 4px;
       }
@@ -181,7 +181,7 @@
         timestamps for most recent updates/valid periods. </div>
       <button type="button" id="navToggle">☰ Menu</button>
       <ul class="nav">
-        <li><a href="https://apexwx.github.io/">Main Page</a></li>
+        <li><a href="https://apexwx.github.io/lancaster.html">Lancaster Main Page</a></li>
         <li><a href="#48">48-Hour</a></li>
         <li><a href="#Day3-7">Days 3-7</a></li>
         <li><a href="#ocean">48-96hr Ocean</a></li>
@@ -591,92 +591,87 @@
             title="Click for larger image"> <img alt="925-mb Chart" src="https://weather.rap.ucar.edu/upper/displayUpper.php?img=upaCNTR_925.gif&amp;endDate=-1&amp;endTime=-1&amp;duration=0">
           </a>
           <div class="chart-caption">925 hPa (mb): ~750–800 m (~2,500 ft) —
-            boundary-layer temperatures and low-level wind flow</div>
+            lower <a href="https://www.weather.gov/source/zhu/ZHU_Training_Page/clouds/planetary_boundary_layer/PBL.html">planetary
+              boundary layer</a></div>
         </div>
       </div>
       <div class="top-link"><a href="#top"><em>Top of Page</em></a></div>
-      <!-- UPPER AIR SOUNDINGS (LANCASTER & SOUTH-CENTRAL PA) -->
+      <!-- UPPER AIR SOUNDINGS -->
       <div class="section-note" id="ua"> Observed 00Z / 12Z Radiosonde Soundings
         for Lancaster &amp; South-Central Pennsylvania </div>
       <div class="row">
-        <div class="column"> <strong>Pittsburgh, PA (KPIT) Sounding</strong> <a
-            href="https://weather.rap.ucar.edu/upper/displayUpper.php?img=KPIT.png&amp;endDate=-1&amp;endTime=-1&amp;duration=0"
-            title="Click for larger image"> <img class="sounding-img" alt="Pittsburgh, PA (KPIT) Sounding"
-              src="https://weather.rap.ucar.edu/upper/displayUpper.php?img=KPIT.png&amp;endDate=-1&amp;endTime=-1&amp;duration=0">
-          </a>
+        <div class="column"> <strong>NWS Pittsburgh, PA (KPIT) Atmospheric
+            Sounding</strong> <a href="https://www.spc.noaa.gov/exper/soundings/LATEST/PIT.gif"
+            title="Click for larger image"> <img class="sounding-img" alt="NWS Pittsburgh Sounding"
+              src="https://www.spc.noaa.gov/exper/soundings/LATEST/PIT.gif"> </a>
           <div class="chart-caption">Upstream air mass advancing across the
             Alleghenies (NWS Pittsburgh)</div>
         </div>
-        <div class="column"> <strong>Sterling, VA / Washington Dulles (KIAD)
-            Sounding</strong> <a href="https://weather.rap.ucar.edu/upper/displayUpper.php?img=KIAD.png&amp;endDate=-1&amp;endTime=-1&amp;duration=0"
-            title="Click for larger image"> <img class="sounding-img" alt="Sterling, VA (KIAD) Sounding"
-              src="https://weather.rap.ucar.edu/upper/displayUpper.php?img=KIAD.png&amp;endDate=-1&amp;endTime=-1&amp;duration=0">
-          </a>
+        <div class="column"> <strong>NWS Sterling, VA / Dulles (KIAD) Atmospheric
+            Sounding</strong> <a href="https://www.spc.noaa.gov/exper/soundings/LATEST/IAD.gif"
+            title="Click for larger image"> <img class="sounding-img" alt="NWS Sterling/Dulles Sounding"
+              src="https://www.spc.noaa.gov/exper/soundings/LATEST/IAD.gif"> </a>
           <div class="chart-caption">Closest regular sounding to Lancaster &amp;
             the Lower Susquehanna Valley (NWS Baltimore/Washington)</div>
         </div>
       </div>
-      <div class="top-link"><a href="#top"><em>Top of Page</em></a></div>
-      <!-- AGENCY LINKS -->
-      <div class="agency-links"> <strong>Primary NOAA / NWS Forecast &amp; Upper
-          Air Resources</strong>
+      <div class="agency-links"> <strong>Visit the following NOAA / NWS
+          agencies for more information, services, and products:</strong>
         <ul>
-          <li><a href="https://www.wpc.ncep.noaa.gov/">Weather Prediction Center
-              (WPC)</a> | <a href="https://www.spc.noaa.gov/">Storm Prediction
-              Center (SPC)</a> | <a href="https://www.cpc.ncep.noaa.gov/">Climate
-              Prediction Center (CPC)</a></li>
-          <li><a href="https://www.weather.gov/ctp/">NWS State College
-              (Central PA / Lancaster)</a> | <a href="https://www.weather.gov/pbz/">NWS
-              Pittsburgh</a> | <a href="https://www.weather.gov/lwx/">NWS
-              Baltimore/Washington</a></li>
-          <li><a href="https://weather.rap.ucar.edu/upper/">UCAR / NCAR Real-Time
-              Upper Air Data</a> | <a href="https://www.spc.noaa.gov/exper/soundings/">SPC
-              Observed Sounding Analysis</a></li>
+          <li><a href="https://www.wpc.ncep.noaa.gov/" title="Weather Prediction Center">Weather
+              Prediction Center</a></li>
+          <li><a href="https://www.spc.noaa.gov/" title="Storm Prediction Center">Storm
+              Prediction Center</a></li>
+          <li><a href="https://www.cpc.ncep.noaa.gov/" title="Climate Prediction Center">Climate
+              Prediction Center</a></li>
+          <li><a href="https://www.nhc.noaa.gov/" title="National Hurricane Center">National
+              Hurricane Center</a></li>
+          <li><a href="https://ocean.weather.gov/" title="Ocean Prediction Center">Ocean
+              Prediction Center</a></li>
         </ul>
-        <a href="https://apexwx.github.io/Fawkes">Return to Apex Wx Lancaster Main Page</a>
-      </div>
+        <a href="https://www.noaa.gov/jetstream/upperair/skew-t-plots">How to
+          interpret Skew-T</a> (atmospheric sounding) diagrams </div>
+      <div class="top-link"><a href="#top"><em>Top of Page</em></a></div>
     </main>
     <script>
-      // Mobile Menu Toggle
-      document.getElementById('navToggle').addEventListener('click', function () {
-        document.querySelector('.nav').classList.toggle('show');
-      });
-
-      // Last Modified Date
-      document.getElementById('last-modified').textContent =
-        'This page was last modified ' + document.lastModified;
-
-      // Live Eastern & UTC Clocks
       function updateClocks() {
-        const now = new Date();
-        const et12 = now.toLocaleTimeString('en-US', {
-          timeZone: 'America/New_York',
-          hour: 'numeric',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: true
-        });
-        const et24 = now.toLocaleTimeString('en-GB', {
-          timeZone: 'America/New_York',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: false
-        });
-        const utc = now.toLocaleTimeString('en-GB', {
-          timeZone: 'UTC',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: false
-        }) + ' UTC';
+        const nowUTC = new Date();
+        const nowET = new Date(nowUTC.toLocaleString("en-US", { timeZone: "America/New_York" }));
 
-        document.getElementById('et12').textContent = et12;
-        document.getElementById('et24').textContent = et24;
-        document.getElementById('utc').textContent = utc;
+        const pad = n => n.toString().padStart(2, "0");
+        const h12 = nowET.getHours() % 12 || 12;
+        const ampm = nowET.getHours() >= 12 ? "PM" : "AM";
+
+        document.getElementById("et12").textContent = `${pad(h12)}:${pad(nowET.getMinutes())} ${ampm}`;
+        document.getElementById("et24").textContent = `${pad(nowET.getHours())}:${pad(nowET.getMinutes())}`;
+        document.getElementById("utc").textContent = `${pad(nowUTC.getUTCHours())}:${pad(nowUTC.getUTCMinutes())} UTC`;
       }
-      updateClocks();
-      setInterval(updateClocks, 1000);
+
+      document.addEventListener("DOMContentLoaded", function () {
+        updateClocks();
+        setInterval(updateClocks, 1000);
+
+        const nav = document.querySelector(".nav");
+        const toggle = document.getElementById("navToggle");
+        if (toggle && nav) {
+          toggle.addEventListener("click", () => {
+            nav.classList.toggle("show");
+          });
+        }
+
+        const mod = new Date(document.lastModified);
+        const options = {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          timeZone: "America/New_York",
+          timeZoneName: "short"
+        };
+        document.getElementById("last-modified").textContent =
+          "Page last modified: " + mod.toLocaleDateString("en-US", options);
+      });
     </script>
   </body>
 </html>
