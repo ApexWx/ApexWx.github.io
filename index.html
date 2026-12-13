@@ -431,18 +431,58 @@
                   target="_blank">timeanddate.com</a>. </em> </div>
           </div>
           <hr style="margin-left: auto; margin-right: auto;">
-          <!-- HAZARDOUS WEATHER OUTLOOK -->
+          
+		  <!-- HAZARDOUS WEATHER OUTLOOK -->
           <div class="text-center" style="font-size: 16px;"> <strong> ⚠️ <a href="https://forecast.weather.gov/showsigwx.php?warnzone=MEZ001&amp;warncounty=MEC003&amp;firewxzone=MEZ001&amp;local_place1=Fort%20Kent%20ME&amp;product1=Winter+Weather+Advisory&amp;lat=47.2632&amp;lon=-68.5774#.YbS2er1Ki3A">Regional
                 Hazardous Weather Outlook</a> </strong>
             <div class="alert-container" id="weatherAlert"> <span style="font-size: 14px; color: #555555;">No
                 Active Hazardous Weather Conditions issued by NWS</span> </div>
           </div>
           <hr style="margin-left: auto; margin-right: auto;">
-          <!-- WEEKLY OUTLOOK -->
+          
+		  <!-- WEEKLY OUTLOOK -->
           <div id="weekly-outlook" style="margin-top: 12px;"> Loading Fort Kent
             &amp; Saint John Valley outlook... </div>
+
+    <!-- TECHNICAL FORECAST DISCUSSION (Loaded from tech-discussion.html) -->
+          <div id="tech-discussion" style="margin: 16px 0 8px 0; text-align: left;">
+            <details id="tech-discussion-details" style="border: 1px solid #cccccc; border-radius: 6px; padding: 10px 14px; background-color: #f9f9f9;">
+              <summary style="cursor: pointer; text-align: center; font-size: 1.1em; font-weight: bold;">
+                🔬 Technical Forecast Discussion
+                <span style="font-size: 13px; font-weight: normal; color: #555; display: block; margin-top: 2px;">
+                  (Click to Collapse/Expand — Synoptic Setup &amp; Local Reasoning)
+                </span>
+              </summary>
+              <div id="tech-discussion-content" style="margin-top: 12px; padding-top: 10px; border-top: 1px solid #dddddd; font-size: 14px; line-height: 1.5;">
+                Loading technical forecast discussion...
+              </div>
+            </details>
+          </div>
+          <script>
+            function openTechDiscussionIfTargeted() {
+              if (window.location.hash === '#tech-discussion') {
+                var detailsEl = document.getElementById('tech-discussion-details');
+                if (detailsEl) {
+                  detailsEl.open = true;
+                  detailsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              }
+            }
+            window.addEventListener('hashchange', openTechDiscussionIfTargeted);
+
+            fetch('tech-discussion.html?v=' + Date.now())
+              .then(function(response) { return response.ok ? response.text() : Promise.reject(); })
+              .then(function(html) {
+                document.getElementById('tech-discussion-content').innerHTML = html;
+                openTechDiscussionIfTargeted();
+              })
+              .catch(function() {
+                document.getElementById('tech-discussion-content').innerHTML = '<em>Technical discussion temporarily unavailable.</em>';
+              });
+          </script>
           <hr>
-          <!-- 7-DAY WEATHER SUMMARY -->
+         
+		 <!-- 7-DAY WEATHER SUMMARY -->
           <div class="text-center" style="margin-top: 12px;"> 🌤️ <strong style="font-size: 18px;">7-Day
               Weather Summary for Fort Kent &amp; Vicinity</strong> </div>
           <div style="font-size: 12px; text-align: center; color: #666666;"> <em>Updated
@@ -458,7 +498,8 @@
                 of DuPage / NOAA GOES-19 Imagery: True Color (day) and Shortwave
                 IR (night)</em> </span> </div>
           <hr style="margin-left: 0px; margin-right: auto;">
-          <!-- US NATIONAL WEATHER OUTLOOK -->
+          
+		  <!-- US NATIONAL WEATHER OUTLOOK -->
           <div style="margin-top: 1em; text-align: center;">
             <details open="">
               <summary style="cursor: pointer; text-align: center; font-size: 1.2em; font-weight: bold;">
