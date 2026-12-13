@@ -459,28 +459,44 @@
               </div>
             </details>
           </div>
-          <script>
-            function openTechDiscussionIfTargeted() {
-              if (window.location.hash === '#tech-discussion') {
-                var detailsEl = document.getElementById('tech-discussion-details');
-                if (detailsEl) {
-                  detailsEl.open = true;
-                  detailsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-              }
-            }
-            window.addEventListener('hashchange', openTechDiscussionIfTargeted);
+         <script>
+  function isTechDiscussionTargeted() {
+    var params = new URLSearchParams(window.location.search);
+    return window.location.hash === '#tech-discussion' || params.get('section') === 'technical';
+  }
 
-            fetch('tech-discussion.html?v=' + Date.now())
-              .then(function(response) { return response.ok ? response.text() : Promise.reject(); })
-              .then(function(html) {
-                document.getElementById('tech-discussion-content').innerHTML = html;
-                openTechDiscussionIfTargeted();
-              })
-              .catch(function() {
-                document.getElementById('tech-discussion-content').innerHTML = '<em>Technical discussion temporarily unavailable.</em>';
-              });
-          </script>
+  function openTechDiscussionIfTargeted() {
+    if (isTechDiscussionTargeted()) {
+      var detailsEl = document.getElementById('tech-discussion-details');
+      var containerEl = document.getElementById('tech-discussion');
+      if (detailsEl) {
+        detailsEl.open = true;
+      }
+      if (containerEl) {
+        containerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+
+  // Open immediately so the user sees it right away
+  openTechDiscussionIfTargeted();
+
+  window.addEventListener('hashchange', openTechDiscussionIfTargeted);
+  // Re-scroll after weekly-outlook.js and images finish expanding the page above it
+  window.addEventListener('load', function() {
+    setTimeout(openTechDiscussionIfTargeted, 300);
+  });
+
+  fetch('tech-discussion.html?v=' + Date.now())
+    .then(function(response) { return response.ok ? response.text() : Promise.reject(); })
+    .then(function(html) {
+      document.getElementById('tech-discussion-content').innerHTML = html;
+      openTechDiscussionIfTargeted();
+    })
+    .catch(function() {
+      document.getElementById('tech-discussion-content').innerHTML = '<em>Technical discussion temporarily unavailable.</em>';
+    });
+</script>
           <hr>
          
 		 <!-- 7-DAY WEATHER SUMMARY -->
