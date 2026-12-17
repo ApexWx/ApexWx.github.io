@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 
 DAYS_TO_KEEP = 120
 MJO_DAYS_TO_KEEP = 40
+MAX_MJO_AGE_DAYS = 14
 
 # Live NOAA plain-text endpoints
 CPC_ASCII_FEEDS = {
@@ -81,6 +82,8 @@ def parse_psl_daily(raw: str) -> dict:
 def fetch_mjo(days: int = MJO_DAYS_TO_KEEP):
     """Fetches Wheeler-Hendon RMM1/RMM2 MJO phase data from BoM."""
     last_err = None
+    today = datetime.now(timezone.utc).date()
+
     for url in MJO_URLS:
         try:
             raw = fetch_text(url, timeout=25)
@@ -107,7 +110,13 @@ def fetch_mjo(days: int = MJO_DAYS_TO_KEEP):
                     "active": amp >= 1.0,
                 })
             if rows:
-                return rows[-days:], f"ok ({len(rows)} days)"
+                latest_dt = datetime.strptime(rows[-1]["date"], "%Y-%m-%d").date()
+                age = (today - latest_dt).days
+                if age > MAX_MJO_AGE_DAYS:
+                    last_err = f"stale data from {url} (latest: {latest_dt}, {age} days old)"
+                    print(f"[WARN] {last_err}")
+                    continue
+                return rows[-days:], f"ok ({len(rows)} days, latest {latest_dt})"
         except Exception as e:
             last_err = e
             print(f"[WARN] Failed MJO from {url}: {e}")
