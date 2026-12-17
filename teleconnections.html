@@ -1,0 +1,114 @@
+<div id="apex-teleconnections" style="font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; color: #222;">
+  <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #0b3c5d; padding-bottom: 6px; margin-bottom: 12px;">
+    <div>
+      <strong style="font-size: 16px; color: #0b3c5d;">Hemispheric Teleconnection Trends</strong>
+      <div style="font-size: 12px; color: #666;">Daily Standardized Indices (Positive = Red, Negative = Blue)</div>
+    </div>
+    <div id="tc-updated" style="font-size: 11px; color: #666;">Loading...</div>
+  </div>
+
+  <div id="tc-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-bottom: 14px;"></div>
+  <div id="tc-charts" style="display: flex; flex-direction: column; gap: 12px;"></div>
+
+  <div style="font-size: 11px; color: #666; font-style: italic; margin-top: 10px;">
+    Data sources: NOAA Climate Prediction Center (AO, NAO, PNA) &amp; NOAA Physical Sciences Laboratory (EPO, WPO, GBI).
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+(async function () {
+  const META = {
+    AO:  { label: "AO — Arctic Oscillation", pos: "Zonal / Mild", neg: "Blocking / Cold" },
+    NAO: { label: "NAO — North Atlantic Oscillation", pos: "Zonal / Mild", neg: "Greenland Block" },
+    PNA: { label: "PNA — Pacific-North American", pos: "West Ridge / East Trough", neg: "West Trough / East Ridge" },
+    EPO: { label: "EPO — Eastern Pacific Oscillation", pos: "Zonal Pacific", neg: "Alaska Ridge / East Cold" },
+    WPO: { label: "WPO — Western Pacific Oscillation", pos: "Mild East", neg: "High-Lat Blocking" },
+    GBI: { label: "GBI — Greenland Blocking Index", pos: "Blocking / Cold East", neg: "Progressive Flow" }
+  };
+
+  try {
+    const res = await fetch("teleconnections.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("Could not load teleconnections.json");
+    const data = await res.json();
+
+    document.getElementById("tc-updated").textContent = "Updated: " + data.updated_utc;
+    const cardsEl = document.getElementById("tc-cards");
+    const chartsEl = document.getElementById("tc-charts");
+
+    Object.keys(data.series).forEach((key) => {
+      const vals = data.series[key];
+      let latestVal = null;
+      let latestDate = "";
+      for (let i = vals.length - 1; i >= 0; i--) {
+        if (vals[i] !== null && vals[i] !== undefined) {
+          latestVal = vals[i];
+          latestDate = data.dates[i];
+          break;
+        }
+      }
+
+      // Summary card
+      const color = latestVal === null ? "#888" : (latestVal >= 0 ? "#c0392b" : "#1f618d");
+      const card = document.createElement("div");
+      card.style.cssText = "border: 1px solid #ddd; border-top: 3px solid " + color + "; border-radius: 4px; padding: 6px 8px; background: #fafafa;";
+      card.innerHTML =
+        `<div style="font-size: 11px; color: #555; font-weight: bold;">${key}</div>` +
+        `<div style="font-size: 18px; font-weight: bold; color: ${color};">${latestVal !== null ? (latestVal > 0 ? "+" : "") + latestVal.toFixed(2) : "—"}</div>` +
+        `<div style="font-size: 10px; color: #777;">${latestDate || "No data"}</div>`;
+      cardsEl.appendChild(card);
+
+      // Stacked chart panel
+      const wrap = document.createElement("div");
+      wrap.style.cssText = "border: 1px solid #e5e5e5; border-radius: 4px; padding: 8px 10px; background: #fff;";
+      const info = META[key] || { label: key, pos: "+", neg: "-" };
+      wrap.innerHTML =
+        `<div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">` +
+        `<strong>${info.label}</strong>` +
+        `<span style="color:#777; font-size:11px;">+ ${info.pos} &nbsp;|&nbsp; − ${info.neg}</span></div>` +
+        `<div style="height: 110px;"><canvas id="chart-${key}"></canvas></div>`;
+      chartsEl.appendChild(wrap);
+
+      const ctx = document.getElementById(`chart-${key}`).getContext("2d");
+      new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: data.dates,
+          datasets: [{
+            data: vals,
+            backgroundColor: vals.map(v => v >= 0 ? "rgba(192, 57, 43, 0.78)" : "rgba(31, 97, 141, 0.78)"),
+            borderWidth: 0,
+            barPercentage: 1.0,
+            categoryPercentage: 1.0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (c) => (c.raw !== null ? `${key}: ${c.raw > 0 ? "+" : ""}${c.raw.toFixed(2)}` : "No data")
+              }
+            }
+          },
+          scales: {
+            x: {
+              ticks: { maxTicksLimit: 8, font: { size: 10 }, color: "#666" },
+              grid: { display: false }
+            },
+            y: {
+              ticks: { maxTicksLimit: 5, font: { size: 10 }, color: "#666" },
+              grid: { color: (ctx) => ctx.tick.value === 0 ? "#333" : "#eee" }
+            }
+          }
+        }
+      });
+    });
+  } catch (err) {
+    document.getElementById("tc-updated").textContent = "Error loading data.";
+    console.error(err);
+  }
+})();
+</script>
