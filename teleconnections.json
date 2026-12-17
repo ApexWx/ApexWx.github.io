@@ -1,12 +1,13 @@
 {
-  "updated_utc": "2026-12-17 12:13 UTC",
+  "updated_utc": "2026-12-17 12:37 UTC",
   "status": {
     "AO": "ok (28092 days)",
     "NAO": "ok (28091 days)",
     "PNA": "ok (28091 days)",
     "EPO": "error: HTTP Error 404: Not Found",
     "WPO": "error: HTTP Error 404: Not Found",
-    "GBI": "error: HTTP Error 404: Not Found"
+    "GBI": "error: HTTP Error 404: Not Found",
+    "MJO": "ok (17876 days)"
   },
   "dates": [
     "2026-08-03",
@@ -497,5 +498,367 @@
       0.737,
       0.641
     ]
-  }
+  },
+  "mjo": [
+    {
+      "date": "2024-01-16",
+      "rmm1": 2.65,
+      "rmm2": -0.3,
+      "phase": 4,
+      "amplitude": 2.67,
+      "location": "Maritime Continent",
+      "active": true
+    },
+    {
+      "date": "2024-01-17",
+      "rmm1": 2.73,
+      "rmm2": -0.0,
+      "phase": 4,
+      "amplitude": 2.73,
+      "location": "Maritime Continent",
+      "active": true
+    },
+    {
+      "date": "2024-01-18",
+      "rmm1": 2.98,
+      "rmm2": 0.26,
+      "phase": 5,
+      "amplitude": 2.99,
+      "location": "Maritime Continent",
+      "active": true
+    },
+    {
+      "date": "2024-01-19",
+      "rmm1": 2.82,
+      "rmm2": 0.54,
+      "phase": 5,
+      "amplitude": 2.88,
+      "location": "Maritime Continent",
+      "active": true
+    },
+    {
+      "date": "2024-01-20",
+      "rmm1": 2.63,
+      "rmm2": 1.06,
+      "phase": 5,
+      "amplitude": 2.84,
+      "location": "Maritime Continent",
+      "active": true
+    },
+    {
+      "date": "2024-01-21",
+      "rmm1": 2.36,
+      "rmm2": 1.54,
+      "phase": 5,
+      "amplitude": 2.82,
+      "location": "Maritime Continent",
+      "active": true
+    },
+    {
+      "date": "2024-01-22",
+      "rmm1": 2.14,
+      "rmm2": 1.67,
+      "phase": 5,
+      "amplitude": 2.71,
+      "location": "Maritime Continent",
+      "active": true
+    },
+    {
+      "date": "2024-01-23",
+      "rmm1": 1.85,
+      "rmm2": 1.8,
+      "phase": 5,
+      "amplitude": 2.59,
+      "location": "Maritime Continent",
+      "active": true
+    },
+    {
+      "date": "2024-01-24",
+      "rmm1": 1.27,
+      "rmm2": 1.98,
+      "phase": 6,
+      "amplitude": 2.35,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-01-25",
+      "rmm1": 0.76,
+      "rmm2": 2.27,
+      "phase": 6,
+      "amplitude": 2.39,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-01-26",
+      "rmm1": 0.48,
+      "rmm2": 2.38,
+      "phase": 6,
+      "amplitude": 2.42,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-01-27",
+      "rmm1": 0.28,
+      "rmm2": 2.51,
+      "phase": 6,
+      "amplitude": 2.52,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-01-28",
+      "rmm1": -0.1,
+      "rmm2": 2.39,
+      "phase": 7,
+      "amplitude": 2.39,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-01-29",
+      "rmm1": -0.29,
+      "rmm2": 2.15,
+      "phase": 7,
+      "amplitude": 2.17,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-01-30",
+      "rmm1": -0.38,
+      "rmm2": 2.2,
+      "phase": 7,
+      "amplitude": 2.23,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-01-31",
+      "rmm1": -0.32,
+      "rmm2": 2.09,
+      "phase": 7,
+      "amplitude": 2.11,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-02-01",
+      "rmm1": -0.25,
+      "rmm2": 2.03,
+      "phase": 7,
+      "amplitude": 2.05,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-02-02",
+      "rmm1": -0.61,
+      "rmm2": 1.87,
+      "phase": 7,
+      "amplitude": 1.96,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-02-03",
+      "rmm1": -0.85,
+      "rmm2": 1.76,
+      "phase": 7,
+      "amplitude": 1.95,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-02-04",
+      "rmm1": -0.8,
+      "rmm2": 1.93,
+      "phase": 7,
+      "amplitude": 2.09,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-02-05",
+      "rmm1": -0.51,
+      "rmm2": 2.02,
+      "phase": 7,
+      "amplitude": 2.08,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-02-06",
+      "rmm1": -0.04,
+      "rmm2": 2.27,
+      "phase": 7,
+      "amplitude": 2.27,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-02-07",
+      "rmm1": 0.14,
+      "rmm2": 2.22,
+      "phase": 6,
+      "amplitude": 2.22,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-02-08",
+      "rmm1": 0.08,
+      "rmm2": 1.76,
+      "phase": 6,
+      "amplitude": 1.76,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-02-09",
+      "rmm1": -0.71,
+      "rmm2": 1.51,
+      "phase": 7,
+      "amplitude": 1.67,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-02-10",
+      "rmm1": -0.98,
+      "rmm2": 1.69,
+      "phase": 7,
+      "amplitude": 1.96,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-02-11",
+      "rmm1": -0.88,
+      "rmm2": 1.67,
+      "phase": 7,
+      "amplitude": 1.89,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-02-12",
+      "rmm1": -1.06,
+      "rmm2": 1.53,
+      "phase": 7,
+      "amplitude": 1.86,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-02-13",
+      "rmm1": -0.96,
+      "rmm2": 1.56,
+      "phase": 7,
+      "amplitude": 1.83,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-02-14",
+      "rmm1": -0.82,
+      "rmm2": 1.81,
+      "phase": 7,
+      "amplitude": 1.99,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-02-15",
+      "rmm1": -0.69,
+      "rmm2": 1.53,
+      "phase": 7,
+      "amplitude": 1.68,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-02-16",
+      "rmm1": -0.69,
+      "rmm2": 1.07,
+      "phase": 7,
+      "amplitude": 1.28,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-02-17",
+      "rmm1": -0.56,
+      "rmm2": 0.89,
+      "phase": 7,
+      "amplitude": 1.06,
+      "location": "Western Pacific",
+      "active": true
+    },
+    {
+      "date": "2024-02-18",
+      "rmm1": -0.51,
+      "rmm2": 0.7,
+      "phase": 7,
+      "amplitude": 0.87,
+      "location": "Western Pacific",
+      "active": false
+    },
+    {
+      "date": "2024-02-19",
+      "rmm1": -0.61,
+      "rmm2": 0.52,
+      "phase": 8,
+      "amplitude": 0.81,
+      "location": "Western Hemisphere & Africa",
+      "active": false
+    },
+    {
+      "date": "2024-02-20",
+      "rmm1": -0.31,
+      "rmm2": 0.31,
+      "phase": 8,
+      "amplitude": 0.43,
+      "location": "Western Hemisphere & Africa",
+      "active": false
+    },
+    {
+      "date": "2024-02-21",
+      "rmm1": 0.1,
+      "rmm2": 0.07,
+      "phase": 5,
+      "amplitude": 0.13,
+      "location": "Maritime Continent",
+      "active": false
+    },
+    {
+      "date": "2024-02-22",
+      "rmm1": 0.24,
+      "rmm2": 0.25,
+      "phase": 6,
+      "amplitude": 0.34,
+      "location": "Western Pacific",
+      "active": false
+    },
+    {
+      "date": "2024-02-23",
+      "rmm1": 0.2,
+      "rmm2": 0.33,
+      "phase": 6,
+      "amplitude": 0.38,
+      "location": "Western Pacific",
+      "active": false
+    },
+    {
+      "date": "2024-02-24",
+      "rmm1": -0.0,
+      "rmm2": 0.13,
+      "phase": 7,
+      "amplitude": 0.13,
+      "location": "Western Pacific",
+      "active": false
+    }
+  ]
 }
