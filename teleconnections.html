@@ -2,16 +2,17 @@
   <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #0b3c5d; padding-bottom: 6px; margin-bottom: 12px;">
     <div>
       <strong style="font-size: 16px; color: #0b3c5d;">Hemispheric Teleconnection Trends</strong>
-      <div style="font-size: 12px; color: #666;">Daily Standardized Indices (Positive = Red, Negative = Blue)</div>
+      <div style="font-size: 12px; color: #666;">Daily Standardized Indices (Positive = Red, Negative = Blue) &amp; MJO Phase</div>
     </div>
     <div id="tc-updated" style="font-size: 11px; color: #666;">Loading...</div>
   </div>
 
-  <div id="tc-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-bottom: 14px;"></div>
+  <div id="tc-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 14px;"></div>
   <div id="tc-charts" style="display: flex; flex-direction: column; gap: 12px;"></div>
+  <div id="tc-mjo-wrap" style="margin-top: 12px; display: none;"></div>
 
   <div style="font-size: 11px; color: #666; font-style: italic; margin-top: 10px;">
-    Data sources: NOAA Climate Prediction Center (AO, NAO, PNA) &amp; NOAA Physical Sciences Laboratory (EPO, WPO, GBI).
+    Data sources: NOAA Climate Prediction Center (AO, NAO, PNA), NOAA Physical Sciences Laboratory (EPO, WPO, GBI) &amp; Australian BoM (MJO RMM).
   </div>
 </div>
 
@@ -36,6 +37,7 @@
     const cardsEl = document.getElementById("tc-cards");
     const chartsEl = document.getElementById("tc-charts");
 
+    // Standard bar charts (AO, NAO, PNA, etc.)
     Object.keys(data.series).forEach((key) => {
       const vals = data.series[key];
       let latestVal = null;
@@ -48,7 +50,6 @@
         }
       }
 
-      // Summary card
       const color = latestVal === null ? "#888" : (latestVal >= 0 ? "#c0392b" : "#1f618d");
       const card = document.createElement("div");
       card.style.cssText = "border: 1px solid #ddd; border-top: 3px solid " + color + "; border-radius: 4px; padding: 6px 8px; background: #fafafa;";
@@ -58,7 +59,6 @@
         `<div style="font-size: 10px; color: #777;">${latestDate || "No data"}</div>`;
       cardsEl.appendChild(card);
 
-      // Stacked chart panel
       const wrap = document.createElement("div");
       wrap.style.cssText = "border: 1px solid #e5e5e5; border-radius: 4px; padding: 8px 10px; background: #fff;";
       const info = META[key] || { label: key, pos: "+", neg: "-" };
@@ -106,6 +106,129 @@
         }
       });
     });
+
+    // MJO Summary Card + Phase-Space Diagram
+    if (Array.isArray(data.mjo) && data.mjo.length > 0) {
+      const mjo = data.mjo;
+      const latest = mjo[mjo.length - 1];
+      const mjoColor = latest.active ? "#2e7d32" : "#777";
+
+      const mjoCard = document.createElement("div");
+      mjoCard.style.cssText = `border: 1px solid #ddd; border-top: 3px solid ${mjoColor}; border-radius: 4px; padding: 6px 8px; background: #fafafa;`;
+      mjoCard.innerHTML =
+        `<div style="font-size: 11px; color: #555; font-weight: bold;">MJO</div>` +
+        `<div style="font-size: 18px; font-weight: bold; color: ${mjoColor};">Phase ${latest.phase}</div>` +
+        `<div style="font-size: 10px; color: #555;">Amp: ${latest.amplitude.toFixed(2)} ${latest.active ? "(Active)" : "(Weak)"}</div>` +
+        `<div style="font-size: 10px; color: #777;">${latest.date}</div>`;
+      cardsEl.appendChild(mjoCard);
+
+      const mjoWrap = document.getElementById("tc-mjo-wrap");
+      mjoWrap.style.display = "block";
+      mjoWrap.style.cssText = "display:block; border: 1px solid #e5e5e5; border-radius: 4px; padding: 8px 10px; background: #fff;";
+      mjoWrap.innerHTML =
+        `<div style="display:flex; justify-content:space-between; flex-wrap:wrap; font-size:12px; margin-bottom:6px;">` +
+        `<strong>MJO — Madden-Julian Oscillation (Last ${mjo.length} Days)</strong>` +
+        `<span style="color:#555; font-size:11px;">Current: Phase ${latest.phase} (${latest.location}) &bull; RMM1: ${latest.rmm1.toFixed(2)}, RMM2: ${latest.rmm2.toFixed(2)}</span></div>` +
+        `<div style="height: 300px; max-width: 380px; margin: 0 auto;"><canvas id="chart-MJO"></canvas></div>`;
+
+      // Build unit circle (r = 1.0)
+      const circlePts = [];
+      for (let a = 0; a <= 360; a += 5) {
+        const rad = (a * Math.PI) / 180;
+        circlePts.push({ x: Math.cos(rad), y: Math.sin(rad) });
+      }
+
+      const trackPts = mjo.map(pt => ({ x: pt.rmm1, y: pt.rmm2, meta: pt }));
+
+      // Custom plugin to draw quadrant diagonals and phase labels
+      const mjoBackdrop = {
+        id: "mjoBackdrop",
+        beforeDatasetsDraw(chart) {
+          const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+          const cx = x.getPixelForValue(0);
+          const cy = y.getPixelForValue(0);
+          ctx.save();
+          ctx.strokeStyle = "#ddd";
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 4]);
+          // Diagonals
+          ctx.beginPath(); ctx.moveTo(x.getPixelForValue(-3.5), y.getPixelForValue(-3.5)); ctx.lineTo(x.getPixelForValue(3.5), y.getPixelForValue(3.5)); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(x.getPixelForValue(-3.5), y.getPixelForValue(3.5)); ctx.lineTo(x.getPixelForValue(3.5), y.getPixelForValue(-3.5)); ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = "#888";
+          ctx.font = "bold 10px Arial";
+          ctx.textAlign = "center";
+          ctx.fillText("P4", x.getPixelForValue(0.8), bottom - 8);
+          ctx.fillText("P5", x.getPixelForValue(2.6), bottom - 8);
+          ctx.fillText("P3", x.getPixelForValue(-0.8), bottom - 8);
+          ctx.fillText("P2", x.getPixelForValue(-2.6), bottom - 8);
+          ctx.fillText("P7", x.getPixelForValue(0.8), top + 12);
+          ctx.fillText("P6", x.getPixelForValue(2.6), top + 12);
+          ctx.fillText("P8", x.getPixelForValue(-0.8), top + 12);
+          ctx.fillText("P1", x.getPixelForValue(-2.6), top + 12);
+          ctx.restore();
+        }
+      };
+
+      const mjoCtx = document.getElementById("chart-MJO").getContext("2d");
+      new Chart(mjoCtx, {
+        type: "scatter",
+        data: {
+          datasets: [
+            {
+              label: "Unit Circle",
+              data: circlePts,
+              showLine: true,
+              borderColor: "#999",
+              borderWidth: 1,
+              pointRadius: 0,
+              fill: false
+            },
+            {
+              label: "MJO Track",
+              data: trackPts,
+              showLine: true,
+              borderColor: "#0b3c5d",
+              borderWidth: 2,
+              pointRadius: (ctx) => ctx.dataIndex === trackPts.length - 1 ? 6 : 2.5,
+              pointBackgroundColor: (ctx) => ctx.dataIndex === trackPts.length - 1 ? "#c0392b" : "#0b3c5d",
+              pointBorderColor: "#fff",
+              pointBorderWidth: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              filter: (item) => item.datasetIndex === 1,
+              callbacks: {
+                label: (c) => {
+                  const pt = c.raw.meta;
+                  return `${pt.date} | P${pt.phase} (Amp ${pt.amplitude.toFixed(2)})`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: -3.5, max: 3.5,
+              title: { display: true, text: "RMM1", font: { size: 10 }, color: "#666" },
+              grid: { color: (ctx) => ctx.tick.value === 0 ? "#333" : "#f0f0f0" }
+            },
+            y: {
+              min: -3.5, max: 3.5,
+              title: { display: true, text: "RMM2", font: { size: 10 }, color: "#666" },
+              grid: { color: (ctx) => ctx.tick.value === 0 ? "#333" : "#f0f0f0" }
+            }
+          }
+        },
+        plugins: [mjoBackdrop]
+      });
+    }
   } catch (err) {
     document.getElementById("tc-updated").textContent = "Error loading data.";
     console.error(err);

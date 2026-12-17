@@ -4,6 +4,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 DAYS_TO_KEEP = 120
+MJO_DAYS_TO_KEEP = 40
 
 # Live NOAA plain-text endpoints
 CPC_ASCII_FEEDS = {
@@ -16,6 +17,22 @@ PSL_DAILY_FEEDS = {
     "EPO": "https://psl.noaa.gov/data/timeseries/daily/data/epo.day.data",
     "WPO": "https://psl.noaa.gov/data/timeseries/daily/data/wpo.day.data",
     "GBI": "https://psl.noaa.gov/data/timeseries/daily/data/gbi.day.data",
+}
+
+MJO_URLS = [
+    "https://www.bom.gov.au/climate/mjo/graphics/rmm.74toRealtime.txt",
+    "http://www.bom.gov.au/clim_data/IDCKGEM000/rmm.74toRealtime.txt",
+]
+
+MJO_PHASE_LABELS = {
+    1: "Western Hemisphere & Africa",
+    2: "Indian Ocean",
+    3: "Indian Ocean",
+    4: "Maritime Continent",
+    5: "Maritime Continent",
+    6: "Western Pacific",
+    7: "Western Pacific",
+    8: "Western Hemisphere & Africa",
 }
 
 
@@ -59,6 +76,42 @@ def parse_psl_daily(raw: str) -> dict:
     return out
 
 
+def fetch_mjo(days: int = MJO_DAYS_TO_KEEP):
+    """Fetches Wheeler-Hendon RMM1/RMM2 MJO phase data from BoM."""
+    last_err = None
+    for url in MJO_URLS:
+        try:
+            raw = fetch_text(url, timeout=25)
+            rows = []
+            for line in raw.splitlines()[2:]:  # skip 2 header lines
+                parts = line.strip().split()
+                if len(parts) < 7:
+                    continue
+                try:
+                    y, m, d = int(parts[0]), int(parts[1]), int(parts[2])
+                    rmm1, rmm2 = float(parts[3]), float(parts[4])
+                    phase, amp = int(parts[5]), float(parts[6])
+                except ValueError:
+                    continue
+                if abs(rmm1) > 100 or abs(rmm2) > 100 or amp > 100:
+                    continue
+                rows.append({
+                    "date": f"{y:04d}-{m:02d}-{d:02d}",
+                    "rmm1": round(rmm1, 2),
+                    "rmm2": round(rmm2, 2),
+                    "phase": phase,
+                    "amplitude": round(amp, 2),
+                    "location": MJO_PHASE_LABELS.get(phase, "Unknown"),
+                    "active": amp >= 1.0,
+                })
+            if rows:
+                return rows[-days:], f"ok ({len(rows)} days)"
+        except Exception as e:
+            last_err = e
+            print(f"[WARN] Failed MJO from {url}: {e}")
+    return [], f"error: {last_err}"
+
+
 def main():
     series = {}
     status = {}
@@ -81,6 +134,9 @@ def main():
             print(f"[WARN] Failed {name}: {e}")
             status[name] = f"error: {e}"
 
+    mjo_rows, mjo_status = fetch_mjo(MJO_DAYS_TO_KEEP)
+    status["MJO"] = mjo_status
+
     all_dates = sorted({d for idx in series.values() for d in idx.keys()})
     recent_dates = all_dates[-DAYS_TO_KEEP:] if all_dates else []
     indices = [k for k in ["AO", "NAO", "PNA", "EPO", "WPO", "GBI"] if k in series]
@@ -98,11 +154,12 @@ def main():
         "status": status,
         "dates": recent_dates,
         "series": {k: [series[k].get(d, None) for d in recent_dates] for k in indices},
+        "mjo": mjo_rows,
     }
     with open("teleconnections.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
 
-    print(f"Saved teleconnections.csv and teleconnections.json ({len(recent_dates)} days).")
+    print(f"Saved teleconnections.csv and teleconnections.json ({len(recent_dates)} days, {len(mjo_rows)} MJO days).")
     for k, v in status.items():
         print(f"  - {k}: {v}")
 
