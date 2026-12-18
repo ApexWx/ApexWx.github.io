@@ -71,4 +71,280 @@
     const chartsEl = document.getElementById("tc-charts");
 
     // ENSO Status Banner (RONI)
-    if (data.enso
+    if (data.enso) {
+      const ensoCard = document.getElementById("tc-enso-card");
+      const ensoLabel = document.getElementById("tc-enso-label");
+      const ensoText = document.getElementById("tc-enso-text");
+      const v = data.enso.value;
+      const sign = v > 0 ? "+" : "";
+
+      if (v >= 0.5) {
+        ensoCard.style.borderLeftColor = "#b3261e";
+        ensoCard.style.background = "#fff5f5";
+        ensoLabel.style.color = "#b3261e";
+      } else if (v <= -0.5) {
+        ensoCard.style.borderLeftColor = "#0b5394";
+        ensoCard.style.background = "#f0f6fc";
+        ensoLabel.style.color = "#0b5394";
+      } else {
+        ensoCard.style.borderLeftColor = "#666";
+        ensoCard.style.background = "#f4f4f4";
+        ensoLabel.style.color = "#444";
+      }
+
+      ensoText.innerHTML =
+        ` <strong>${data.enso.status}</strong> &mdash; ${data.enso.index}: ` +
+        `<strong>${sign}${v.toFixed(2)}&deg;C</strong> (${data.enso.season}, NOAA CPC)`;
+      ensoCard.style.display = "block";
+    }
+
+    // Standard bar charts (AO, NAO, PNA, etc.)
+    Object.keys(data.series).forEach((key) => {
+      const vals = data.series[key];
+      let latestVal = null;
+      let latestIdx = -1;
+      let latestDate = "";
+      for (let i = vals.length - 1; i >= 0; i--) {
+        if (vals[i] !== null && vals[i] !== undefined) {
+          latestVal = vals[i];
+          latestIdx = i;
+          latestDate = data.dates[i];
+          break;
+        }
+      }
+
+      // Compute 5-day trend
+      let prevVal = null;
+      if (latestIdx >= 0) {
+        for (let i = Math.max(0, latestIdx - 5); i < latestIdx; i++) {
+          if (vals[i] !== null && vals[i] !== undefined) {
+            prevVal = vals[i];
+            break;
+          }
+        }
+      }
+
+      let trendIcon = "—";
+      let trendColor = "#777";
+      let trendTitle = "5-day trend: Neutral / N/A";
+      if (latestVal !== null && prevVal !== null) {
+        const diff = latestVal - prevVal;
+        if (diff >= 0.15) {
+          trendIcon = "▲";
+          trendColor = "#c0392b";
+          trendTitle = `5-day trend: +${diff.toFixed(2)} (Trending positive)`;
+        } else if (diff <= -0.15) {
+          trendIcon = "▼";
+          trendColor = "#1f618d";
+          trendTitle = `5-day trend: ${diff.toFixed(2)} (Trending negative)`;
+        } else {
+          trendIcon = "►";
+          trendColor = "#666";
+          trendTitle = `5-day trend: ${diff >= 0 ? "+" : ""}${diff.toFixed(2)} (Steady)`;
+        }
+      }
+
+      const color = latestVal === null ? "#888" : (latestVal >= 0 ? "#c0392b" : "#1f618d");
+      const card = document.createElement("div");
+      card.style.cssText = "border: 1px solid #ddd; border-top: 3px solid " + color + "; border-radius: 4px; padding: 6px 8px; background: #fafafa;";
+      card.innerHTML =
+        `<div style="display:flex; justify-content:space-between; align-items:center; font-size: 11px; color: #555; font-weight: bold;">` +
+        `<span>${key}</span>` +
+        `<span title="${trendTitle}" style="color:${trendColor}; font-size: 12px; cursor: help;">${trendIcon}</span></div>` +
+        `<div style="font-size: 18px; font-weight: bold; color: ${color};">${latestVal !== null ? (latestVal > 0 ? "+" : "") + latestVal.toFixed(2) : "—"}</div>` +
+        `<div style="font-size: 10px; color: #777;">${latestDate || "No data"}</div>`;
+      cardsEl.appendChild(card);
+
+      const wrap = document.createElement("div");
+      wrap.style.cssText = "border: 1px solid #e5e5e5; border-radius: 4px; padding: 8px 10px; background: #fff;";
+      const info = META[key] || { label: key, pos: "+", neg: "-" };
+      wrap.innerHTML =
+        `<div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">` +
+        `<strong>${info.label}</strong>` +
+        `<span style="color:#777; font-size:11px;">+ ${info.pos} &nbsp;|&nbsp; − ${info.neg}</span></div>` +
+        `<div style="height: 110px;"><canvas id="chart-${key}"></canvas></div>`;
+      chartsEl.appendChild(wrap);
+
+      const ctx = document.getElementById(`chart-${key}`).getContext("2d");
+      new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: data.dates,
+          datasets: [{
+            data: vals,
+            backgroundColor: vals.map(v => v >= 0 ? "rgba(192, 57, 43, 0.78)" : "rgba(31, 97, 141, 0.78)"),
+            borderWidth: 0,
+            barPercentage: 1.0,
+            categoryPercentage: 1.0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (c) => (c.raw !== null ? `${key}: ${c.raw > 0 ? "+" : ""}${c.raw.toFixed(2)}` : "No data")
+              }
+            }
+          },
+          scales: {
+            x: {
+              ticks: { maxTicksLimit: 8, font: { size: 10 }, color: "#666" },
+              grid: { display: false }
+            },
+            y: {
+              ticks: { maxTicksLimit: 5, font: { size: 10 }, color: "#666" },
+              grid: { color: (ctx) => ctx.tick.value === 0 ? "#333" : "#eee" }
+            }
+          }
+        }
+      });
+    });
+
+    // MJO Summary Card + Phase-Space Diagram
+    if (Array.isArray(data.mjo) && data.mjo.length > 0) {
+      const mjo = data.mjo;
+      const latest = mjo[mjo.length - 1];
+      const prevMjo = mjo.length > 5 ? mjo[mjo.length - 6] : mjo[0];
+      const mjoDiff = latest.amplitude - prevMjo.amplitude;
+
+      let mjoTrendIcon = "►";
+      let mjoTrendColor = "#666";
+      let mjoTrendTitle = `5-day amplitude trend: ${mjoDiff >= 0 ? "+" : ""}${mjoDiff.toFixed(2)} (Steady)`;
+      if (mjoDiff >= 0.10) {
+        mjoTrendIcon = "▲";
+        mjoTrendColor = "#2e7d32";
+        mjoTrendTitle = `5-day amplitude trend: +${mjoDiff.toFixed(2)} (Strengthening)`;
+      } else if (mjoDiff <= -0.10) {
+        mjoTrendIcon = "▼";
+        mjoTrendColor = "#777";
+        mjoTrendTitle = `5-day amplitude trend: ${mjoDiff.toFixed(2)} (Weakening)`;
+      }
+
+      const mjoColor = latest.active ? "#2e7d32" : "#777";
+      const mjoCard = document.createElement("div");
+      mjoCard.style.cssText = `border: 1px solid #ddd; border-top: 3px solid ${mjoColor}; border-radius: 4px; padding: 6px 8px; background: #fafafa;`;
+      mjoCard.innerHTML =
+        `<div style="display:flex; justify-content:space-between; align-items:center; font-size: 11px; color: #555; font-weight: bold;">` +
+        `<span>MJO</span>` +
+        `<span title="${mjoTrendTitle}" style="color:${mjoTrendColor}; font-size: 12px; cursor: help;">${mjoTrendIcon}</span></div>` +
+        `<div style="font-size: 18px; font-weight: bold; color: ${mjoColor};">Phase ${latest.phase}</div>` +
+        `<div style="font-size: 10px; color: #555;">Amp: ${latest.amplitude.toFixed(2)} ${latest.active ? "(Active)" : "(Weak)"}</div>` +
+        `<div style="font-size: 10px; color: #777;">${latest.date}</div>`;
+      cardsEl.appendChild(mjoCard);
+
+      const mjoWrap = document.getElementById("tc-mjo-wrap");
+      mjoWrap.style.display = "block";
+      mjoWrap.style.cssText = "display:block; border: 1px solid #e5e5e5; border-radius: 4px; padding: 8px 10px; background: #fff;";
+      mjoWrap.innerHTML =
+        `<div style="display:flex; justify-content:space-between; flex-wrap:wrap; font-size:12px; margin-bottom:6px;">` +
+        `<strong>MJO — Madden-Julian Oscillation (Last ${mjo.length} Days)</strong>` +
+        `<span style="color:#555; font-size:11px;">Current: Phase ${latest.phase} (${latest.location}) &bull; RMM1: ${latest.rmm1.toFixed(2)}, RMM2: ${latest.rmm2.toFixed(2)}</span></div>` +
+        `<div style="height: 300px; max-width: 380px; margin: 0 auto;"><canvas id="chart-MJO"></canvas></div>`;
+
+      // Build unit circle (r = 1.0)
+      const circlePts = [];
+      for (let a = 0; a <= 360; a += 5) {
+        const rad = (a * Math.PI) / 180;
+        circlePts.push({ x: Math.cos(rad), y: Math.sin(rad) });
+      }
+
+      const trackPts = mjo.map(pt => ({ x: pt.rmm1, y: pt.rmm2, meta: pt }));
+
+      // Custom plugin to draw quadrant diagonals and phase labels
+      const mjoBackdrop = {
+        id: "mjoBackdrop",
+        beforeDatasetsDraw(chart) {
+          const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+          const cx = x.getPixelForValue(0);
+          const cy = y.getPixelForValue(0);
+          ctx.save();
+          ctx.strokeStyle = "#ddd";
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 4]);
+          // Diagonals
+          ctx.beginPath(); ctx.moveTo(x.getPixelForValue(-3.5), y.getPixelForValue(-3.5)); ctx.lineTo(x.getPixelForValue(3.5), y.getPixelForValue(3.5)); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(x.getPixelForValue(-3.5), y.getPixelForValue(3.5)); ctx.lineTo(x.getPixelForValue(3.5), y.getPixelForValue(-3.5)); ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = "#888";
+          ctx.font = "bold 10px Arial";
+          ctx.textAlign = "center";
+          ctx.fillText("P4", x.getPixelForValue(0.8), bottom - 8);
+          ctx.fillText("P5", x.getPixelForValue(2.6), bottom - 8);
+          ctx.fillText("P3", x.getPixelForValue(-0.8), bottom - 8);
+          ctx.fillText("P2", x.getPixelForValue(-2.6), bottom - 8);
+          ctx.fillText("P7", x.getPixelForValue(0.8), top + 12);
+          ctx.fillText("P6", x.getPixelForValue(2.6), top + 12);
+          ctx.fillText("P8", x.getPixelForValue(-0.8), top + 12);
+          ctx.fillText("P1", x.getPixelForValue(-2.6), top + 12);
+          ctx.restore();
+        }
+      };
+
+      const mjoCtx = document.getElementById("chart-MJO").getContext("2d");
+      new Chart(mjoCtx, {
+        type: "scatter",
+        data: {
+          datasets: [
+            {
+              label: "Unit Circle",
+              data: circlePts,
+              showLine: true,
+              borderColor: "#999",
+              borderWidth: 1,
+              pointRadius: 0,
+              fill: false
+            },
+            {
+              label: "MJO Track",
+              data: trackPts,
+              showLine: true,
+              borderColor: "#0b3c5d",
+              borderWidth: 2,
+              pointRadius: (ctx) => ctx.dataIndex === trackPts.length - 1 ? 6 : 2.5,
+              pointBackgroundColor: (ctx) => ctx.dataIndex === trackPts.length - 1 ? "#c0392b" : "#0b3c5d",
+              pointBorderColor: "#fff",
+              pointBorderWidth: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              filter: (item) => item.datasetIndex === 1,
+              callbacks: {
+                label: (c) => {
+                  const pt = c.raw.meta;
+                  return `${pt.date} | P${pt.phase} (Amp ${pt.amplitude.toFixed(2)})`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: -3.5, max: 3.5,
+              title: { display: true, text: "RMM1", font: { size: 10 }, color: "#666" },
+              grid: { color: (ctx) => ctx.tick.value === 0 ? "#333" : "#f0f0f0" }
+            },
+            y: {
+              min: -3.5, max: 3.5,
+              title: { display: true, text: "RMM2", font: { size: 10 }, color: "#666" },
+              grid: { color: (ctx) => ctx.tick.value === 0 ? "#333" : "#f0f0f0" }
+            }
+          }
+        },
+        plugins: [mjoBackdrop]
+      });
+    }
+  } catch (err) {
+    document.getElementById("tc-updated").textContent = "Error loading data.";
+    console.error(err);
+  }
+})();
+</script>
