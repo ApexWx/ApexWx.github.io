@@ -1,5 +1,6 @@
 import csv
 import json
+import math
 import urllib.request
 from datetime import datetime, timezone
 
@@ -79,6 +80,29 @@ def parse_psl_daily(raw: str) -> dict:
     return out
 
 
+def rmm_to_phase(rmm1: float, rmm2: float) -> int:
+    """Computes standard Wheeler-Hendon MJO phase (1-8) from RMM1/RMM2."""
+    angle = math.degrees(math.atan2(rmm2, rmm1))
+    if angle < 0:
+        angle += 360
+    if angle < 45:
+        return 6
+    elif angle < 90:
+        return 7
+    elif angle < 135:
+        return 8
+    elif angle < 180:
+        return 1
+    elif angle < 225:
+        return 2
+    elif angle < 270:
+        return 3
+    elif angle < 315:
+        return 4
+    else:
+        return 5
+
+
 def fetch_mjo(days: int = MJO_DAYS_TO_KEEP):
     """Fetches Wheeler-Hendon RMM1/RMM2 MJO phase data from BoM."""
     last_err = None
@@ -95,11 +119,12 @@ def fetch_mjo(days: int = MJO_DAYS_TO_KEEP):
                 try:
                     y, m, d = int(parts[0]), int(parts[1]), int(parts[2])
                     rmm1, rmm2 = float(parts[3]), float(parts[4])
-                    phase, amp = int(parts[5]), float(parts[6])
+                    amp = float(parts[6])
                 except ValueError:
                     continue
                 if abs(rmm1) > 100 or abs(rmm2) > 100 or amp > 100:
                     continue
+                phase = rmm_to_phase(rmm1, rmm2)
                 rows.append({
                     "date": f"{y:04d}-{m:02d}-{d:02d}",
                     "rmm1": round(rmm1, 2),
