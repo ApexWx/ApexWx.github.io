@@ -8,11 +8,11 @@ DAYS_TO_KEEP = 120
 MJO_DAYS_TO_KEEP = 40
 MAX_MJO_AGE_DAYS = 14
 
-# Live NOAA plain-text endpoints
-CPC_ASCII_FEEDS = {
-    "AO": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.ao.index.b500101.current.ascii",
-    "NAO": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.nao.index.b500101.current.ascii",
-    "PNA": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.pna.index.b500101.current.ascii",
+# Live NOAA plain-text endpoints (daily-updating CSVs)
+CPC_CSV_FEEDS = {
+    "AO": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.ao.cdas.z1000.19500101_current.csv",
+    "NAO": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.nao.cdas.z500.19500101_current.csv",
+    "PNA": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.pna.cdas.z500.19500101_current.csv",
 }
 
 PSL_DAILY_FEEDS = {
@@ -46,11 +46,11 @@ def fetch_text(url: str, timeout: int = 20) -> str:
         return resp.read().decode("utf-8", errors="replace")
 
 
-def parse_cpc_ascii(raw: str) -> dict:
-    """Parses whitespace-delimited: YYYY MM DD VALUE"""
+def parse_cpc_csv(raw: str) -> dict:
+    """Parses comma-delimited: year,month,day,index_value (skipping header)"""
     out = {}
     for line in raw.splitlines():
-        parts = line.strip().split()
+        parts = line.strip().split(",")
         if len(parts) < 4:
             continue
         try:
@@ -186,9 +186,9 @@ def main():
     series = {}
     status = {}
 
-    for name, url in CPC_ASCII_FEEDS.items():
+    for name, url in CPC_CSV_FEEDS.items():
         try:
-            data = parse_cpc_ascii(fetch_text(url))
+            data = parse_cpc_csv(fetch_text(url))
             series[name] = data
             status[name] = f"ok ({len(data)} days)"
         except Exception as e:
