@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-17 18:00 UTC",
+  "updated_utc": "2026-12-18 14:12 UTC",
   "status": {
     "AO": "ok (28092 days)",
     "NAO": "ok (28091 days)",
@@ -7,7 +7,7 @@
     "EPO": "error: HTTP Error 404: Not Found",
     "WPO": "error: HTTP Error 404: Not Found",
     "GBI": "error: HTTP Error 404: Not Found",
-    "MJO": "ok (18901 days, latest 2026-12-15)",
+    "MJO": "ok (18902 days, latest 2026-12-16)",
     "ENSO": "ok (SON 2026: +2.15)"
   },
   "dates": [
@@ -502,19 +502,10 @@
   },
   "mjo": [
     {
-      "date": "2026-11-06",
-      "rmm1": -0.92,
-      "rmm2": -2.07,
-      "phase": 2,
-      "amplitude": 2.27,
-      "location": "Indian Ocean",
-      "active": true
-    },
-    {
       "date": "2026-11-07",
       "rmm1": -0.84,
       "rmm2": -2.29,
-      "phase": 2,
+      "phase": 3,
       "amplitude": 2.43,
       "location": "Indian Ocean",
       "active": true
@@ -523,7 +514,7 @@
       "date": "2026-11-08",
       "rmm1": -0.52,
       "rmm2": -2.78,
-      "phase": 2,
+      "phase": 3,
       "amplitude": 2.83,
       "location": "Indian Ocean",
       "active": true
@@ -532,7 +523,7 @@
       "date": "2026-11-09",
       "rmm1": -0.51,
       "rmm2": -3.01,
-      "phase": 2,
+      "phase": 3,
       "amplitude": 3.06,
       "location": "Indian Ocean",
       "active": true
@@ -541,7 +532,7 @@
       "date": "2026-11-10",
       "rmm1": -0.11,
       "rmm2": -2.97,
-      "phase": 2,
+      "phase": 3,
       "amplitude": 2.97,
       "location": "Indian Ocean",
       "active": true
@@ -550,88 +541,88 @@
       "date": "2026-11-11",
       "rmm1": 0.07,
       "rmm2": -2.59,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 2.59,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-11-12",
       "rmm1": 0.22,
       "rmm2": -2.28,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 2.29,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-11-13",
       "rmm1": 0.08,
       "rmm2": -2.02,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 2.02,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-11-14",
       "rmm1": 0.15,
       "rmm2": -1.62,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 1.63,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-11-15",
       "rmm1": 0.44,
       "rmm2": -1.72,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 1.78,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-11-16",
       "rmm1": 0.71,
       "rmm2": -1.68,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 1.82,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-11-17",
       "rmm1": 0.93,
       "rmm2": -1.41,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 1.69,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-11-18",
       "rmm1": 0.81,
       "rmm2": -1.1,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 1.36,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-11-19",
       "rmm1": 0.88,
       "rmm2": -0.9,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 1.26,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-11-20",
       "rmm1": 1.13,
       "rmm2": -0.97,
-      "phase": 4,
+      "phase": 5,
       "amplitude": 1.49,
       "location": "Maritime Continent",
       "active": true
@@ -640,7 +631,7 @@
       "date": "2026-11-21",
       "rmm1": 1.02,
       "rmm2": -0.79,
-      "phase": 4,
+      "phase": 5,
       "amplitude": 1.29,
       "location": "Maritime Continent",
       "active": true
@@ -649,7 +640,7 @@
       "date": "2026-11-22",
       "rmm1": 0.85,
       "rmm2": -0.75,
-      "phase": 4,
+      "phase": 5,
       "amplitude": 1.13,
       "location": "Maritime Continent",
       "active": true
@@ -658,7 +649,7 @@
       "date": "2026-11-23",
       "rmm1": 0.81,
       "rmm2": -0.8,
-      "phase": 4,
+      "phase": 5,
       "amplitude": 1.14,
       "location": "Maritime Continent",
       "active": true
@@ -667,43 +658,43 @@
       "date": "2026-11-24",
       "rmm1": 0.69,
       "rmm2": -0.9,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 1.14,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-11-25",
       "rmm1": 0.5,
       "rmm2": -1.13,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 1.23,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-11-26",
       "rmm1": 0.31,
       "rmm2": -1.18,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 1.22,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-11-27",
       "rmm1": 0.05,
       "rmm2": -1.27,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 1.27,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-11-28",
       "rmm1": -0.36,
       "rmm2": -1.15,
-      "phase": 2,
+      "phase": 3,
       "amplitude": 1.2,
       "location": "Indian Ocean",
       "active": true
@@ -712,7 +703,7 @@
       "date": "2026-11-29",
       "rmm1": -0.62,
       "rmm2": -0.97,
-      "phase": 2,
+      "phase": 3,
       "amplitude": 1.16,
       "location": "Indian Ocean",
       "active": true
@@ -721,7 +712,7 @@
       "date": "2026-11-30",
       "rmm1": -0.9,
       "rmm2": -0.91,
-      "phase": 2,
+      "phase": 3,
       "amplitude": 1.29,
       "location": "Indian Ocean",
       "active": true
@@ -730,7 +721,7 @@
       "date": "2026-12-01",
       "rmm1": -0.87,
       "rmm2": -1.28,
-      "phase": 2,
+      "phase": 3,
       "amplitude": 1.54,
       "location": "Indian Ocean",
       "active": true
@@ -739,7 +730,7 @@
       "date": "2026-12-02",
       "rmm1": -0.91,
       "rmm2": -1.45,
-      "phase": 2,
+      "phase": 3,
       "amplitude": 1.71,
       "location": "Indian Ocean",
       "active": true
@@ -748,7 +739,7 @@
       "date": "2026-12-03",
       "rmm1": -0.83,
       "rmm2": -1.51,
-      "phase": 2,
+      "phase": 3,
       "amplitude": 1.73,
       "location": "Indian Ocean",
       "active": true
@@ -757,7 +748,7 @@
       "date": "2026-12-04",
       "rmm1": -0.73,
       "rmm2": -1.56,
-      "phase": 2,
+      "phase": 3,
       "amplitude": 1.72,
       "location": "Indian Ocean",
       "active": true
@@ -766,7 +757,7 @@
       "date": "2026-12-05",
       "rmm1": -0.52,
       "rmm2": -1.72,
-      "phase": 2,
+      "phase": 3,
       "amplitude": 1.79,
       "location": "Indian Ocean",
       "active": true
@@ -775,7 +766,7 @@
       "date": "2026-12-06",
       "rmm1": -0.14,
       "rmm2": -1.71,
-      "phase": 2,
+      "phase": 3,
       "amplitude": 1.72,
       "location": "Indian Ocean",
       "active": true
@@ -784,81 +775,90 @@
       "date": "2026-12-07",
       "rmm1": 0.12,
       "rmm2": -1.6,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 1.6,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-12-08",
       "rmm1": 0.24,
       "rmm2": -1.53,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 1.54,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-12-09",
       "rmm1": 0.14,
       "rmm2": -1.78,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 1.79,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-12-10",
       "rmm1": 0.29,
       "rmm2": -2.17,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 2.19,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-12-11",
       "rmm1": 0.32,
       "rmm2": -2.52,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 2.54,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-12-12",
       "rmm1": 0.57,
       "rmm2": -2.79,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 2.85,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-12-13",
       "rmm1": 0.79,
       "rmm2": -2.83,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 2.93,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-12-14",
       "rmm1": 0.98,
       "rmm2": -2.8,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 2.96,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
       "active": true
     },
     {
       "date": "2026-12-15",
       "rmm1": 0.73,
       "rmm2": -2.66,
-      "phase": 3,
+      "phase": 4,
       "amplitude": 2.76,
-      "location": "Indian Ocean",
+      "location": "Maritime Continent",
+      "active": true
+    },
+    {
+      "date": "2026-12-16",
+      "rmm1": 0.59,
+      "rmm2": -2.51,
+      "phase": 4,
+      "amplitude": 2.58,
+      "location": "Maritime Continent",
       "active": true
     }
   ],
