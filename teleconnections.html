@@ -95,12 +95,45 @@
     Object.keys(data.series).forEach((key) => {
       const vals = data.series[key];
       let latestVal = null;
+      let latestIdx = -1;
       let latestDate = "";
       for (let i = vals.length - 1; i >= 0; i--) {
         if (vals[i] !== null && vals[i] !== undefined) {
           latestVal = vals[i];
+          latestIdx = i;
           latestDate = data.dates[i];
           break;
+        }
+      }
+
+      // Compute 5-day trend
+      let prevVal = null;
+      if (latestIdx >= 0) {
+        for (let i = Math.max(0, latestIdx - 5); i < latestIdx; i++) {
+          if (vals[i] !== null && vals[i] !== undefined) {
+            prevVal = vals[i];
+            break;
+          }
+        }
+      }
+
+      let trendIcon = "—";
+      let trendColor = "#777";
+      let trendTitle = "5-day trend: Neutral / N/A";
+      if (latestVal !== null && prevVal !== null) {
+        const diff = latestVal - prevVal;
+        if (diff >= 0.15) {
+          trendIcon = "▲";
+          trendColor = "#c0392b";
+          trendTitle = `5-day trend: +${diff.toFixed(2)} (Trending positive)`;
+        } else if (diff <= -0.15) {
+          trendIcon = "▼";
+          trendColor = "#1f618d";
+          trendTitle = `5-day trend: ${diff.toFixed(2)} (Trending negative)`;
+        } else {
+          trendIcon = "►";
+          trendColor = "#666";
+          trendTitle = `5-day trend: ${diff >= 0 ? "+" : ""}${diff.toFixed(2)} (Steady)`;
         }
       }
 
@@ -108,7 +141,9 @@
       const card = document.createElement("div");
       card.style.cssText = "border: 1px solid #ddd; border-top: 3px solid " + color + "; border-radius: 4px; padding: 6px 8px; background: #fafafa;";
       card.innerHTML =
-        `<div style="font-size: 11px; color: #555; font-weight: bold;">${key}</div>` +
+        `<div style="display:flex; justify-content:space-between; align-items:center; font-size: 11px; color: #555; font-weight: bold;">` +
+        `<span>${key}</span>` +
+        `<span title="${trendTitle}" style="color:${trendColor}; font-size: 12px; cursor: help;">${trendIcon}</span></div>` +
         `<div style="font-size: 18px; font-weight: bold; color: ${color};">${latestVal !== null ? (latestVal > 0 ? "+" : "") + latestVal.toFixed(2) : "—"}</div>` +
         `<div style="font-size: 10px; color: #777;">${latestDate || "No data"}</div>`;
       cardsEl.appendChild(card);
@@ -165,12 +200,29 @@
     if (Array.isArray(data.mjo) && data.mjo.length > 0) {
       const mjo = data.mjo;
       const latest = mjo[mjo.length - 1];
-      const mjoColor = latest.active ? "#2e7d32" : "#777";
+      const prevMjo = mjo.length > 5 ? mjo[mjo.length - 6] : mjo[0];
+      const mjoDiff = latest.amplitude - prevMjo.amplitude;
 
+      let mjoTrendIcon = "►";
+      let mjoTrendColor = "#666";
+      let mjoTrendTitle = `5-day amplitude trend: ${mjoDiff >= 0 ? "+" : ""}${mjoDiff.toFixed(2)} (Steady)`;
+      if (mjoDiff >= 0.10) {
+        mjoTrendIcon = "▲";
+        mjoTrendColor = "#2e7d32";
+        mjoTrendTitle = `5-day amplitude trend: +${mjoDiff.toFixed(2)} (Strengthening)`;
+      } else if (mjoDiff <= -0.10) {
+        mjoTrendIcon = "▼";
+        mjoTrendColor = "#777";
+        mjoTrendTitle = `5-day amplitude trend: ${mjoDiff.toFixed(2)} (Weakening)`;
+      }
+
+      const mjoColor = latest.active ? "#2e7d32" : "#777";
       const mjoCard = document.createElement("div");
       mjoCard.style.cssText = `border: 1px solid #ddd; border-top: 3px solid ${mjoColor}; border-radius: 4px; padding: 6px 8px; background: #fafafa;`;
       mjoCard.innerHTML =
-        `<div style="font-size: 11px; color: #555; font-weight: bold;">MJO</div>` +
+        `<div style="display:flex; justify-content:space-between; align-items:center; font-size: 11px; color: #555; font-weight: bold;">` +
+        `<span>MJO</span>` +
+        `<span title="${mjoTrendTitle}" style="color:${mjoTrendColor}; font-size: 12px; cursor: help;">${mjoTrendIcon}</span></div>` +
         `<div style="font-size: 18px; font-weight: bold; color: ${mjoColor};">Phase ${latest.phase}</div>` +
         `<div style="font-size: 10px; color: #555;">Amp: ${latest.amplitude.toFixed(2)} ${latest.active ? "(Active)" : "(Weak)"}</div>` +
         `<div style="font-size: 10px; color: #777;">${latest.date}</div>`;
