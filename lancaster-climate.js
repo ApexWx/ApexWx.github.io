@@ -216,6 +216,41 @@ async function loadClimateData() {
     document.getElementById("ytd-rain").innerHTML = `${ytdRain.toFixed(2)} in<br><span class="metric">${(ytdRain * 25.4).toFixed(1)} mm</span>`;
     const rainDepClass = ytdRainDeparture > 0 ? "rain-positive" : ytdRainDeparture < 0 ? "rain-negative" : "rain-neutral";
     document.getElementById("ytd-rain-departure").innerHTML = `<span class="${rainDepClass}">${ytdRainDeparture > 0 ? "+" : ""}${ytdRainDeparture.toFixed(2)} in</span><br><span class="metric ${rainDepClass}">${(ytdRainDeparture * 25.4).toFixed(1)} mm</span>`;
+	
+	// ==================================================
+    // RENDER YEAR-TO-DATE EXTREMES (NOAA ACIS)
+    // ==================================================
+    if (climate.yearlyExtremes) {
+      const ye = climate.yearlyExtremes;
+
+      const ytdMaxEl = document.getElementById("ytd-max-temp");
+      if (ytdMaxEl && ye.yearHigh !== null) {
+        const c = ((ye.yearHigh - 32) * 5) / 9;
+        ytdMaxEl.innerHTML = `${ye.yearHigh.toFixed(0)}°F<br><span class="metric">${c.toFixed(
+          1
+        )}°C</span><span class="metric">${ye.yearHighDate}</span>`;
+      }
+
+      const ytdMinEl = document.getElementById("ytd-min-temp");
+      if (ytdMinEl && ye.yearLow !== null) {
+        const c = ((ye.yearLow - 32) * 5) / 9;
+        ytdMinEl.innerHTML = `${ye.yearLow.toFixed(0)}°F<br><span class="metric">${c.toFixed(
+          1
+        )}°C</span><span class="metric">${ye.yearLowDate}</span>`;
+      }
+
+      const ytdRainEl = document.getElementById("ytd-max-rain");
+      if (ytdRainEl) {
+        ytdRainEl.innerHTML = `${ye.wettestDay.toFixed(2)} in<br><span class="metric">${(
+          ye.wettestDay * 25.4
+        ).toFixed(1)} mm</span><span class="metric">${ye.wettestDayDate}</span>`;
+      }
+
+      const ytdDaysEl = document.getElementById("ytd-precip-days");
+      if (ytdDaysEl) {
+        ytdDaysEl.textContent = ye.precipDays;
+      }
+    }
 
     // ==================================================
     // SNOW SEASON RENDERING (AUTOMATED)
