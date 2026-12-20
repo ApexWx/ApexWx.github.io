@@ -86,21 +86,21 @@ def rmm_to_phase(rmm1: float, rmm2: float) -> int:
     if angle < 0:
         angle += 360
     if angle < 45:
-        return 6
-    elif angle < 90:
-        return 7
-    elif angle < 135:
-        return 8
-    elif angle < 180:
-        return 1
-    elif angle < 225:
-        return 2
-    elif angle < 270:
-        return 3
-    elif angle < 315:
-        return 4
-    else:
         return 5
+    elif angle < 90:
+        return 6
+    elif angle < 135:
+        return 7
+    elif angle < 180:
+        return 8
+    elif angle < 225:
+        return 1
+    elif angle < 270:
+        return 2
+    elif angle < 315:
+        return 3
+    else:
+        return 4
 
 
 def fetch_mjo(days: int = MJO_DAYS_TO_KEEP):
