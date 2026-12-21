@@ -145,7 +145,7 @@
 
       <button type="button" id="navToggle">☰ Menu</button>
       <ul class="nav">
-        <li><a href="https://apexwx.github.io/">Home</a></li>
+        <li><a id="home-link" href="https://apexwx.github.io/">Home</a></li>
         <li><a href="#satellite">Satellite</a></li>
         <li><a href="#severe">Severe Weather</a></li>
         <li><a href="#temperature">Temperature</a></li>
@@ -490,6 +490,22 @@
         document.getElementById("last-modified").textContent =
           "Page last modified: " + mod.toLocaleDateString("en-US", options);
       });
+    </script>
+	
+	<script>
+      const params = new URLSearchParams(window.location.search);
+      const loc = params.get('loc');
+
+      if (loc === 'pa') {
+        sessionStorage.setItem('apexwx_home', 'pa');
+      } else if (loc === 'me') {
+        sessionStorage.setItem('apexwx_home', 'me');
+      }
+
+      const homeLink = document.getElementById('home-link');
+      if (homeLink && sessionStorage.getItem('apexwx_home') === 'pa') {
+        homeLink.href = 'https://apexwx.github.io/Fawkes.html';
+      }
     </script>
   </body>
 </html>

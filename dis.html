@@ -85,7 +85,7 @@ body {
         alt="Apex Wx Logo"></div>
     <div class="page-container">
       <ul class="nav">
-        <li><a href="https://apexwx.github.io/">Main Page</a></li>
+        <li><a id="home-link" href="https://apexwx.github.io/">Home</a></li>
       </ul>
       <br>
       <h2><span>About Apex Wx</span></h2>
@@ -242,6 +242,23 @@ body {
       document.getElementById("last-modified").textContent =
         "Page last modified: " + formatted;
     });
-  </script> </div>
+  </script> 
+  
+  <script>
+      const params = new URLSearchParams(window.location.search);
+      const loc = params.get('loc');
+
+      if (loc === 'pa') {
+        sessionStorage.setItem('apexwx_home', 'pa');
+      } else if (loc === 'me') {
+        sessionStorage.setItem('apexwx_home', 'me');
+      }
+
+      const homeLink = document.getElementById('home-link');
+      if (homeLink && sessionStorage.getItem('apexwx_home') === 'pa') {
+        homeLink.href = 'https://apexwx.github.io/Fawkes.html';
+      }
+    </script>
+  </div>
   </body>
 </html>
