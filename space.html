@@ -249,10 +249,9 @@
       <div class="row" id="cur">
         <div class="column">
           <span class="card-title"><a href="https://www.thesuntoday.org/">Today's Sun</a></span>
-          <a href="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_HMIIF.jpg" title="Click for larger image">
-            <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_HMIIF.jpg" alt="Today's Sun">
+          <a href="https://soho.nascom.nasa.gov/data/realtime/hmi_igr/1024/latest.jpg" title="Click for larger image">
+            <img src="https://soho.nascom.nasa.gov/data/realtime/hmi_igr/512/latest.jpg" alt="Today's Sun">
           </a>
-          <div id="sun-timestamp" style="font-size: 12px; color: #555; margin-bottom: 6px; font-style: italic;">Loading image timestamp...</div>
           <span class="caption">Dark, cooler magnetic pockets on the Sun's visible surface. More and larger sunspot groups generally mean a higher chance of solar flares and geomagnetic activity.<br>
           <a href="https://www.spaceweatherlive.com/en/solar-activity/sunspot-regions.html">Sunspot Region Analysis from SpaceWeatherLive.com</a></span>
         </div>
@@ -335,7 +334,7 @@
           <a href="https://services.swpc.noaa.gov/images/animations/lasco-c3/latest.jpg" title="Click for larger image">
             <img src="https://services.swpc.noaa.gov/images/animations/lasco-c3/latest.jpg" alt="LASCO C3">
           </a>
-          <span class="caption">A wider-field coronagraph that tracks CMEs farther out as they move through the inner solar system.</span>
+          <span class="caption">A wider-field coronagraph that tracks CMEs farther out through the inner solar system. Bright moving objects are often planets (like Venus) or passing comets.</span>
         </div>
       </div>
 
@@ -375,24 +374,6 @@
         document.getElementById("et12").textContent = `${pad(h12)}:${pad(nowET.getMinutes())} ${ampm}`;
         document.getElementById("et24").textContent = `${pad(nowET.getHours())}:${pad(nowET.getMinutes())}`;
         document.getElementById("utc").textContent = `${pad(nowUTC.getUTCHours())}:${pad(nowUTC.getUTCMinutes())} UTC`;
-      }
-
-      async function fetchSunTimestamp() {
-        const el = document.getElementById("sun-timestamp");
-        if (!el) return;
-        try {
-          const res = await fetch("https://sdo.gsfc.nasa.gov/assets/img/latest/hmitimes.txt");
-          const text = await res.text();
-          const line = text.split(/\r?\n/).find(l => l.includes("HMIIF"));
-          if (line) {
-            el.textContent = "Image timestamp: " + line.trim();
-          } else {
-            el.textContent = "";
-          }
-        } catch (err) {
-          console.error("SDO timestamp fetch failed:", err);
-          el.textContent = "";
-        }
       }
 
       async function fetchSpaceWeatherAlert() {
@@ -519,7 +500,6 @@
       document.addEventListener("DOMContentLoaded", () => {
         updateClocks();
         setInterval(updateClocks, 1000);
-        fetchSunTimestamp();
         fetchSpaceWeatherAlert();
         loadXrayChart();
 
