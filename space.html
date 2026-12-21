@@ -4,6 +4,7 @@
     <meta http-equiv="content-type" content="text/html; charset=utf-8">
     <title>Space Weather</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
     <style>
       * {
         box-sizing: border-box;
@@ -168,6 +169,10 @@
         border: 1px solid #ccc;
         border-radius: 6px;
       }
+      .column.wide {
+        flex: 1 1 100%;
+        max-width: 1060px;
+      }
       .card-title {
         display: block;
         font-weight: bold;
@@ -187,7 +192,7 @@
         max-width: 100%;
         height: auto;
         border: 1px solid #999;
-        background-color: #000;
+        background-color: transparent;
         display: block;
         margin: 0 auto 8px;
       }
@@ -213,7 +218,7 @@
 
       <button type="button" id="navToggle">☰ Menu</button>
       <ul class="nav">
-        <<li><a id="home-link" href="https://apexwx.github.io/">Home</a></li>
+        <li><a id="home-link" href="https://apexwx.github.io/">Home</a></li>
         <li><a href="#cur">Today's Sun</a></li>
         <li><a href="#flare">Solar Activity</a></li>
         <li><a href="#aurora">Aurora</a></li>
@@ -235,7 +240,7 @@
       <div class="notices-box">
         <strong>Notices</strong>
         <ul>
-          <li>Visit the <a href="https://www.swpc.noaa.gov/">Space Weather Prediction Center</a> for detailed forecasts and data.</li>
+          <li>Visit the <a href="https://www.swpc.noaa.gov/">Space Weather Prediction Center</a> for detailed forecasts, or view the <a href="https://www.swpc.noaa.gov/products/3-day-forecast">3-Day Geomagnetic Forecast</a>.</li>
           <li><span class="caution-text">Caution: Never attempt to look directly at the sun.</span></li>
         </ul>
       </div>
@@ -247,35 +252,70 @@
           <a href="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_HMIIF.jpg" title="Click for larger image">
             <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_HMIIF.jpg" alt="Today's Sun">
           </a>
-          <span class="caption">Sunspots are areas that appear dark on the surface of the Sun.<br>
-		  <a href="https://www.spaceweatherlive.com/en/solar-activity/sunspot-regions.html">Sunspot Region Analysis from SpaceWeatherLive.com</a></span>
+          <div id="sun-timestamp" style="font-size: 12px; color: #555; margin-bottom: 6px; font-style: italic;">Loading image timestamp...</div>
+          <span class="caption">Dark, cooler magnetic pockets on the Sun's visible surface. More and larger sunspot groups generally mean a higher chance of solar flares and geomagnetic activity.<br>
+          <a href="https://www.spaceweatherlive.com/en/solar-activity/sunspot-regions.html">Sunspot Region Analysis from SpaceWeatherLive.com</a></span>
         </div>
         <div class="column">
           <span class="card-title"><a href="https://www.swpc.noaa.gov/phenomena/coronal-holes">Coronal Holes</a></span>
           <a href="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0193.jpg" title="Click for larger image">
             <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0193.jpg" alt="Coronal Holes">
           </a>
-          <span class="caption">Coronal holes are the primary solar wind source.</span>
+          <span class="caption">Cooler, open-field regions that look dark in ultraviolet light. They act like nozzles, sending out fast streams of solar wind that can spark aurora a few days after rotating toward Earth.</span>
         </div>
       </div>
 
       <div class="top-link"><a href="#top"><em>Top of Page</em></a></div>
 
-      <!-- PROMINENCES & K-INDEX -->
+      <!-- LIVE GOES X-RAY FLUX CHART -->
       <div class="row" id="flare">
+        <div class="column wide">
+          <span class="card-title"><a href="https://www.spaceweather.gov/products/goes-x-ray-flux">GOES X-Ray Flux (6-Hour, Live)</a></span>
+          <div id="xray-status" style="font-size: 13px; margin-bottom: 6px; color: #222;">Loading GOES X-ray data...</div>
+          <div style="position: relative; width: 100%; height: 260px;">
+            <canvas id="xrayChart"></canvas>
+          </div>
+          <span class="caption" style="margin-top: 6px;">
+            Tracks solar flare intensity in real time (GOES-18, 1-minute averages). Flares are ranked from weak to extreme (<strong>A, B, C, M, X</strong>)—<strong>M- and X-class</strong> spikes cause radio blackouts on the sunlit side of Earth and can launch coronal mass ejections (CMEs).
+          </span>
+        </div>
+      </div>
+
+      <!-- PROMINENCES & K-INDEX -->
+      <div class="row">
         <div class="column">
           <span class="card-title"><a href="https://nso.edu/for-public/sun-science/prominence-filaments/">Prominence &amp; Filaments</a></span>
           <a href="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0304.jpg" title="Click for larger image">
             <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0304.jpg" alt="Filaments">
           </a>
-          <span class="caption">View <a href="https://sdo.gsfc.nasa.gov/data/latest48.php?q=0304">48-hour video</a>.</span>
+          <span class="caption">Loops of dense plasma suspended above the Sun by magnetic fields. If they erupt, they can launch CMEs into space toward Earth. View <a href="https://sdo.gsfc.nasa.gov/data/latest48.php?q=0304">48-hour video</a>.</span>
         </div>
         <div class="column">
           <span class="card-title"><a href="https://www.spaceweather.com/glossary/kp.html">Planetary K Index</a></span>
           <a href="https://www.swpc.noaa.gov/products/planetary-k-index" title="Click for larger image">
             <img src="https://services.swpc.noaa.gov/images/station-k-index.png" alt="K-Index">
           </a>
-          <span class="caption">Indicates disturbances in Earth's magnetic field.</span>
+          <span class="caption">A 0–9 scale measuring disturbances in Earth's magnetic field. <strong>Kp 4–5</strong> brings aurora chances to northern Maine; <strong>Kp 6–7+</strong> can push them down toward Pennsylvania. See also the <a href="https://www.swpc.noaa.gov/products/3-day-forecast">3-Day Forecast</a>.</span>
+        </div>
+      </div>
+
+      <div class="top-link"><a href="#top"><em>Top of Page</em></a></div>
+
+      <!-- D-REGION ABSORPTION & SOLAR WIND -->
+      <div class="row">
+        <div class="column">
+          <span class="card-title"><a href="https://www.swpc.noaa.gov/products/d-region-absorption-predictions-d-rap">D-Region Absorption (Solar Flare Blackouts)</a></span>
+          <a href="https://www.swpc.noaa.gov/products/d-region-absorption-predictions-d-rap" title="Click for larger image">
+            <img src="https://services.swpc.noaa.gov/images/animations/d-rap/global/latest.png" alt="D-Region Absorption Prediction">
+          </a>
+          <span class="caption">Shows where solar X-rays are temporarily disrupting high-frequency (HF) radio communications on the sunlit side of the globe.</span>
+        </div>
+        <div class="column">
+          <span class="card-title"><a href="https://www.swpc.noaa.gov/products/real-time-solar-wind">Real-Time Solar Wind (Speed &amp; Bz)</a></span>
+          <a href="https://services.swpc.noaa.gov/images/ace-mag-swepam-24-hour.gif" title="Click for larger image">
+            <img src="https://services.swpc.noaa.gov/images/ace-mag-swepam-24-hour.gif" alt="Real-Time Solar Wind">
+          </a>
+          <span class="caption">Monitors solar wind roughly 30–60 minutes before it hits Earth. Look for high <strong>speed</strong> (&gt;500 km/s) and a <strong>southward (negative) Bz</strong>—both act as the main trigger for bright aurora.</span>
         </div>
       </div>
 
@@ -288,14 +328,14 @@
           <a href="https://services.swpc.noaa.gov/images/animations/lasco-c2/latest.jpg" title="Click for larger image">
             <img src="https://services.swpc.noaa.gov/images/animations/lasco-c2/latest.jpg" alt="LASCO C2">
           </a>
-          <span class="caption">Detects emergence of coronal mass ejections.</span>
+          <span class="caption">Blocks out the bright solar disk (like a permanent eclipse) to spot faint, fast-moving clouds of plasma (CMEs) blasting outward from the Sun.</span>
         </div>
         <div class="column">
           <span class="card-title">SOHO LASCO C3 Coronagraph</span>
           <a href="https://services.swpc.noaa.gov/images/animations/lasco-c3/latest.jpg" title="Click for larger image">
             <img src="https://services.swpc.noaa.gov/images/animations/lasco-c3/latest.jpg" alt="LASCO C3">
           </a>
-          <span class="caption">Monitors the inner heliosphere.</span>
+          <span class="caption">A wider-field coronagraph that tracks CMEs farther out as they move through the inner solar system.</span>
         </div>
       </div>
 
@@ -308,14 +348,15 @@
           <a href="https://services.swpc.noaa.gov/images/swx-overview-small.gif" title="Click for larger image">
             <img src="https://services.swpc.noaa.gov/images/swx-overview-small.gif" alt="Solar Radiation">
           </a>
-          <span class="caption">Current SWPC geomagnetic, solar radiation, and radio blackout scales.</span>
+          <span class="caption">A quick scorecard of current <strong>R</strong> (Radio Blackout), <strong>S</strong> (Solar Radiation Storm), and <strong>G</strong> (Geomagnetic Storm) levels on NOAA's 1–5 scale.</span>
         </div>
         <div class="column">
           <span class="card-title">Aurora Forecast</span>
           <a href="https://services.swpc.noaa.gov/images/animations/ovation/north/latest.jpg" title="Click for larger image">
             <img src="https://services.swpc.noaa.gov/images/animations/ovation/north/latest.jpg" alt="Aurora Forecast">
           </a>
-          <span class="caption">OVATION auroral oval forecast for the Northern Hemisphere.</span>
+          <span class="caption">A short-term (30–90 minute) forecast of where the auroral oval is glowing most strongly. Green, yellow, and red contours indicate higher odds of seeing aurora overhead or low on the northern horizon.<br>
+          <em>Typical Kp needed: Fort Kent, ME ~Kp 4–5 | Lancaster, PA ~Kp 6–7+</em></span>
         </div>
       </div>
 
@@ -336,13 +377,31 @@
         document.getElementById("utc").textContent = `${pad(nowUTC.getUTCHours())}:${pad(nowUTC.getUTCMinutes())} UTC`;
       }
 
+      async function fetchSunTimestamp() {
+        const el = document.getElementById("sun-timestamp");
+        if (!el) return;
+        try {
+          const res = await fetch("https://sdo.gsfc.nasa.gov/assets/img/latest/hmitimes.txt");
+          const text = await res.text();
+          const line = text.split(/\r?\n/).find(l => l.includes("HMIIF"));
+          if (line) {
+            el.textContent = "Image timestamp: " + line.trim();
+          } else {
+            el.textContent = "";
+          }
+        } catch (err) {
+          console.error("SDO timestamp fetch failed:", err);
+          el.textContent = "";
+        }
+      }
+
       async function fetchSpaceWeatherAlert() {
         const alertBox = document.getElementById("space-weather-alert");
         const alertContent = document.getElementById("alert-content");
         try {
           const res = await fetch("https://services.swpc.noaa.gov/products/alerts.json");
           const alerts = await res.json();
-          const latest = alerts.find(a => a.message.includes("NOAA") && /G[3-5]/.test(a.message));
+          const latest = alerts.find(a => a.message.includes("NOAA") && /G[1-5]/.test(a.message));
           if (latest) {
             alertBox.style.display = "block";
             alertContent.textContent = latest.message;
@@ -356,10 +415,113 @@
         document.getElementById("space-weather-alert").style.display = "none";
       }
 
+      function fluxToFlareClass(flux) {
+        if (!flux || flux <= 0) return "--";
+        if (flux >= 1e-4) return "X" + (flux / 1e-4).toFixed(1);
+        if (flux >= 1e-5) return "M" + (flux / 1e-5).toFixed(1);
+        if (flux >= 1e-6) return "C" + (flux / 1e-6).toFixed(1);
+        if (flux >= 1e-7) return "B" + (flux / 1e-7).toFixed(1);
+        return "A" + (flux / 1e-8).toFixed(1);
+      }
+
+      async function loadXrayChart() {
+        const statusEl = document.getElementById("xray-status");
+        const canvas = document.getElementById("xrayChart");
+        if (!canvas) return;
+
+        try {
+          const res = await fetch("https://services.swpc.noaa.gov/json/goes/primary/xrays-6-hour.json");
+          const data = await res.json();
+
+          const longBand = data.filter(d => d.energy === "0.1-0.8nm");
+          const shortBand = data.filter(d => d.energy === "0.05-0.4nm");
+
+          const labels = longBand.map(d => {
+            const t = new Date(d.time_tag);
+            return t.toISOString().slice(11, 16) + "Z";
+          });
+
+          const latest = longBand[longBand.length - 1];
+          if (latest && statusEl) {
+            const cls = fluxToFlareClass(latest.flux);
+            const utc = new Date(latest.time_tag).toISOString().slice(11, 16) + " UTC";
+            statusEl.innerHTML = `Current (0.1–0.8 nm): <strong>${cls}</strong> &nbsp;|&nbsp; Updated: ${utc}`;
+          }
+
+          new Chart(canvas, {
+            type: "line",
+            data: {
+              labels,
+              datasets: [
+                {
+                  label: "0.1–0.8 nm (Long)",
+                  data: longBand.map(d => d.flux > 0 ? d.flux : null),
+                  borderColor: "#d93025",
+                  borderWidth: 1.8,
+                  pointRadius: 0,
+                  tension: 0.1
+                },
+                {
+                  label: "0.05–0.4 nm (Short)",
+                  data: shortBand.map(d => d.flux > 0 ? d.flux : null),
+                  borderColor: "#1a73e8",
+                  borderWidth: 1.2,
+                  pointRadius: 0,
+                  tension: 0.1
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: { mode: "index", intersect: false },
+              plugins: {
+                legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+                tooltip: {
+                  callbacks: {
+                    label: ctx => {
+                      const v = ctx.parsed.y;
+                      return `${ctx.dataset.label}: ${v ? v.toExponential(2) + " W/m²" : "--"}`;
+                    }
+                  }
+                }
+              },
+              scales: {
+                x: {
+                  ticks: { maxTicksLimit: 8, font: { size: 10 } }
+                },
+                y: {
+                  type: "logarithmic",
+                  min: 1e-8,
+                  max: 1e-3,
+                  ticks: {
+                    font: { size: 10 },
+                    callback: val => {
+                      if (val === 1e-8) return "A";
+                      if (val === 1e-7) return "B";
+                      if (val === 1e-6) return "C";
+                      if (val === 1e-5) return "M";
+                      if (val === 1e-4) return "X";
+                      if (val === 1e-3) return "X10";
+                      return "";
+                    }
+                  }
+                }
+              }
+            }
+          });
+        } catch (err) {
+          console.error("GOES X-ray fetch failed:", err);
+          if (statusEl) statusEl.textContent = "Unable to load live GOES X-ray data.";
+        }
+      }
+
       document.addEventListener("DOMContentLoaded", () => {
         updateClocks();
         setInterval(updateClocks, 1000);
+        fetchSunTimestamp();
         fetchSpaceWeatherAlert();
+        loadXrayChart();
 
         const toggle = document.getElementById("navToggle");
         const nav = document.querySelector(".nav");
@@ -381,8 +543,8 @@
           "Page last modified: " + mod.toLocaleDateString("en-US", options);
       });
     </script>
-	
-	<script>
+
+    <script>
       const params = new URLSearchParams(window.location.search);
       const loc = params.get('loc');
 
