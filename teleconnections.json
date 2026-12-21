@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-20 17:29 UTC",
+  "updated_utc": "2026-12-21 13:23 UTC",
   "status": {
     "AO": "ok (28110 days)",
     "NAO": "ok (28109 days)",
@@ -7,7 +7,7 @@
     "EPO": "error: HTTP Error 404: Not Found",
     "WPO": "error: HTTP Error 404: Not Found",
     "GBI": "error: HTTP Error 404: Not Found",
-    "MJO": "ok (18904 days, latest 2026-12-18)",
+    "MJO": "ok (18905 days, latest 2026-12-19)",
     "ENSO": "ok (SON 2026: +2.15)"
   },
   "dates": [
@@ -502,15 +502,6 @@
   },
   "mjo": [
     {
-      "date": "2026-11-09",
-      "rmm1": -0.51,
-      "rmm2": -3.01,
-      "phase": 2,
-      "amplitude": 3.06,
-      "location": "Indian Ocean",
-      "active": true
-    },
-    {
       "date": "2026-11-10",
       "rmm1": -0.11,
       "rmm2": -2.97,
@@ -858,6 +849,15 @@
       "rmm2": -1.74,
       "phase": 3,
       "amplitude": 1.81,
+      "location": "Indian Ocean",
+      "active": true
+    },
+    {
+      "date": "2026-12-19",
+      "rmm1": 0.62,
+      "rmm2": -0.99,
+      "phase": 3,
+      "amplitude": 1.16,
       "location": "Indian Ocean",
       "active": true
     }
