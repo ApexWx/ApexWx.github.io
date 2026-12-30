@@ -1,17 +1,16 @@
 {
-  "updated_utc": "2026-12-29 20:22 UTC",
+  "updated_utc": "2026-12-30 19:51 UTC",
   "status": {
-    "AO": "ok (28119 days)",
-    "NAO": "ok (28118 days)",
-    "PNA": "ok (28118 days)",
+    "AO": "ok (28120 days)",
+    "NAO": "ok (28119 days)",
+    "PNA": "ok (28119 days)",
     "EPO": "error: HTTP Error 404: Not Found",
     "WPO": "error: HTTP Error 404: Not Found",
     "GBI": "error: HTTP Error 404: Not Found",
-    "MJO": "ok (18913 days, latest 2026-12-27)",
+    "MJO": "ok (18914 days, latest 2026-12-28)",
     "ENSO": "ok (SON 2026: +2.15)"
   },
   "dates": [
-    "2026-08-30",
     "2026-08-31",
     "2026-09-01",
     "2026-09-02",
@@ -130,11 +129,11 @@
     "2026-12-24",
     "2026-12-25",
     "2026-12-26",
-    "2026-12-27"
+    "2026-12-27",
+    "2026-12-28"
   ],
   "series": {
     "AO": [
-      0.599,
       0.53,
       0.294,
       0.187,
@@ -253,10 +252,10 @@
       0.653,
       1.008,
       1.848,
-      2.745
+      2.745,
+      2.44
     ],
     "NAO": [
-      -0.804,
       -0.661,
       -0.549,
       -0.474,
@@ -375,10 +374,10 @@
       0.651,
       0.537,
       1.069,
-      1.502
+      1.502,
+      1.633
     ],
     "PNA": [
-      -0.279,
       -0.344,
       -0.393,
       0.137,
@@ -497,19 +496,11 @@
       1.05,
       0.525,
       0.138,
-      0.192
+      0.192,
+      0.239
     ]
   },
   "mjo": [
-    {
-      "date": "2026-11-18",
-      "rmm1": 0.81,
-      "rmm2": -1.1,
-      "phase": 3,
-      "amplitude": 1.36,
-      "location": "Indian Ocean",
-      "active": true
-    },
     {
       "date": "2026-11-19",
       "rmm1": 0.88,
@@ -858,6 +849,15 @@
       "rmm2": 0.55,
       "phase": 6,
       "amplitude": 0.7,
+      "location": "Western Pacific",
+      "active": false
+    },
+    {
+      "date": "2026-12-28",
+      "rmm1": 0.02,
+      "rmm2": 0.8,
+      "phase": 6,
+      "amplitude": 0.8,
       "location": "Western Pacific",
       "active": false
     }
