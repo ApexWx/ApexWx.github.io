@@ -57,10 +57,8 @@ async function loadClimateData() {
       );
     }
 
-    const yesterdayDate = latestRow ? latestRow[0] : "--";
-	
-	const yesterdayDate =
-	   climate.yesterdayMetrics?.date || (latestRow ? latestRow[0] : "--");
+    const yesterdayDate =
+      climate.yesterdayMetrics?.date || (latestRow ? latestRow[0] : "--");
 
     const yesterdayHigh =
       latestRow && latestRow[1] !== "M" && latestRow[1] !== ""
