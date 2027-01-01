@@ -45,14 +45,22 @@ async function loadClimateData() {
       });
 
     if (!latestRow) {
-      console.warn("No valid climate observations found for Lancaster.");
-      return;
+      console.warn(
+        "No valid climate observations found for Lancaster yet; continuing with normals, records, and seasonal data."
+      );
     }
 
-    const yesterdayDate = latestRow[0];
-    const yesterdayHigh = (latestRow[1] !== "M" && latestRow[1] !== "") ? parseFloat(latestRow[1]) : null;
-    const yesterdayLow = (latestRow[2] !== "M" && latestRow[2] !== "") ? parseFloat(latestRow[2]) : null;
-    const yesterdayRain = (latestRow[3] !== "M" && latestRow[3] !== "T") ? parseFloat(latestRow[3]) || 0 : 0;
+	const ym = climate.yesterdayMetrics || null;
+    const yesterdayDate = latestRow ? latestRow[0] : (ym && ym.date ? ym.date : "--");
+    const yesterdayHigh = (latestRow && latestRow[1] !== "M" && latestRow[1] !== "")
+      ? parseFloat(latestRow[1])
+      : (ym && ym.high !== "--" && ym.high !== undefined ? parseFloat(ym.high) : null);
+    const yesterdayLow = (latestRow && latestRow[2] !== "M" && latestRow[2] !== "")
+      ? parseFloat(latestRow[2])
+      : (ym && ym.low !== "--" && ym.low !== undefined ? parseFloat(ym.low) : null);
+    const yesterdayRain = (latestRow && latestRow[3] !== "M" && latestRow[3] !== "T")
+      ? parseFloat(latestRow[3]) || 0
+      : (ym && ym.rain !== "--" && ym.rain !== "T" && ym.rain !== undefined ? parseFloat(ym.rain) || 0 : 0);
 
     // ==================================================
     // DAILY NORMALS & RECORDS LOOKUP (LNS LIVE ACIS + FALLBACK)
@@ -184,8 +192,14 @@ async function loadClimateData() {
     document.getElementById("climate-avg-rain").innerHTML = `${avgRain.toFixed(2)} in/day<br><span class="metric">${(avgRain * 25.4).toFixed(1)} mm/day</span>`;
 
     document.getElementById("climate-days").textContent = validHighs;
-    document.getElementById("climate-max-temp").innerHTML = `${maxTemp.toFixed(0)}°F<br><span class="metric">${((maxTemp - 32) * 5 / 9).toFixed(1)}°C</span><span class="metric">${maxTempDate}</span>`;
-    document.getElementById("climate-min-temp").innerHTML = `${minTemp.toFixed(0)}°F<br><span class="metric">${((minTemp - 32) * 5 / 9).toFixed(1)}°C</span><span class="metric">${minTempDate}</span>`;
+    document.getElementById("climate-max-temp").innerHTML =
+      maxTemp !== -999
+        ? `${maxTemp.toFixed(0)}°F<br><span class="metric">${((maxTemp - 32) * 5 / 9).toFixed(1)}°C</span><span class="metric">${maxTempDate}</span>`
+        : "--";
+    document.getElementById("climate-min-temp").innerHTML =
+      minTemp !== 999
+        ? `${minTemp.toFixed(0)}°F<br><span class="metric">${((minTemp - 32) * 5 / 9).toFixed(1)}°C</span><span class="metric">${minTempDate}</span>`
+        : "--";
     document.getElementById("climate-avg-high").innerHTML = `${avgHigh.toFixed(1)}°F<br><span class="metric">${((avgHigh - 32) * 5 / 9).toFixed(1)}°C</span>`;
     document.getElementById("climate-avg-low").innerHTML = `${avgLow.toFixed(1)}°F<br><span class="metric">${((avgLow - 32) * 5 / 9).toFixed(1)}°C</span>`;
     document.getElementById("climate-monthly-mean").innerHTML = `${avgMonthlyMean.toFixed(1)}°F<br><span class="metric">${((avgMonthlyMean - 32) * 5 / 9).toFixed(1)}°C</span>`;
@@ -200,6 +214,8 @@ async function loadClimateData() {
       const highDepC = highDeparture * 5 / 9;
       const depClass = highDeparture > 0 ? "departure-positive" : highDeparture < 0 ? "departure-negative" : "departure-neutral";
       document.getElementById("yesterday-high-departure").innerHTML = `<span class="${depClass}">${highDeparture > 0 ? "+" : ""}${Math.round(highDeparture)}°F</span><br><span class="metric ${depClass}">${highDepC > 0 ? "+" : ""}${highDepC.toFixed(1)}°C</span><span class="metric">${yesterdayDate}</span>`;
+    } else {
+      document.getElementById("yesterday-high-departure").innerHTML = `--`;
     }
 
     document.getElementById("yesterday-low").innerHTML = yesterdayLow !== null
@@ -210,6 +226,8 @@ async function loadClimateData() {
       const lowDepC = lowDeparture * 5 / 9;
       const depClass = lowDeparture > 0 ? "departure-positive" : lowDeparture < 0 ? "departure-negative" : "departure-neutral";
       document.getElementById("yesterday-low-departure").innerHTML = `<span class="${depClass}">${lowDeparture > 0 ? "+" : ""}${Math.round(lowDeparture)}°F</span><br><span class="metric ${depClass}">${lowDepC > 0 ? "+" : ""}${lowDepC.toFixed(1)}°C</span><span class="metric">${yesterdayDate}</span>`;
+    } else {
+      document.getElementById("yesterday-low-departure").innerHTML = `--`;
     }
 
     // Year-to-Date Rain Render & Color Coding
@@ -217,7 +235,7 @@ async function loadClimateData() {
     const rainDepClass = ytdRainDeparture > 0 ? "rain-positive" : ytdRainDeparture < 0 ? "rain-negative" : "rain-neutral";
     document.getElementById("ytd-rain-departure").innerHTML = `<span class="${rainDepClass}">${ytdRainDeparture > 0 ? "+" : ""}${ytdRainDeparture.toFixed(2)} in</span><br><span class="metric ${rainDepClass}">${(ytdRainDeparture * 25.4).toFixed(1)} mm</span>`;
 	
-	// ==================================================
+    // ==================================================
     // RENDER YEAR-TO-DATE EXTREMES (NOAA ACIS)
     // ==================================================
     if (climate.yearlyExtremes) {
@@ -270,17 +288,21 @@ async function loadClimateData() {
     // ==================================================
     // OBSERVATION PERIOD LAYOUT FORMATTING
     // ==================================================
-    let periodEndRow = monthlyRows[monthlyRows.length - 1];
-    if (periodEndRow && (periodEndRow[1] === "M" || periodEndRow[2] === "M")) {
-      periodEndRow = monthlyRows[monthlyRows.length - 2] || periodEndRow;
-    }
-    const startDateStr = monthlyRows[0][0];
-    const endDateStr = periodEndRow[0];
+    if (monthlyRows.length > 0) {
+      let periodEndRow = monthlyRows[monthlyRows.length - 1];
+      if (periodEndRow && (periodEndRow[1] === "M" || periodEndRow[2] === "M")) {
+        periodEndRow = monthlyRows[monthlyRows.length - 2] || periodEndRow;
+      }
+      const startDateStr = monthlyRows[0][0];
+      const endDateStr = periodEndRow ? periodEndRow[0] : startDateStr;
 
-    if (startDateStr === endDateStr) {
-      document.getElementById("climate-period").innerHTML = startDateStr;
+      if (startDateStr === endDateStr) {
+        document.getElementById("climate-period").innerHTML = startDateStr;
+      } else {
+        document.getElementById("climate-period").innerHTML = `${startDateStr} <span style="opacity: 0.6; font-size: 0.95em;">through</span> ${endDateStr}`;
+      }
     } else {
-      document.getElementById("climate-period").innerHTML = `${startDateStr} <span style="opacity: 0.6; font-size: 0.95em;">through</span> ${endDateStr}`;
+      document.getElementById("climate-period").innerHTML = "--";
     }
 
     document.getElementById("climate-update").textContent = new Date().toLocaleString();

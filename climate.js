@@ -15,7 +15,7 @@ async function loadClimateData() {
     // ==================================================
     // UNPACK DATASETS FROM WORKER
     // ==================================================
-    const monthlyRows = climate.monthlyRows;
+    const monthlyRows = climate.monthlyRows || [];
     const seasonalRows = climate.seasonalRows || [];
     const ytdRain = climate.ytdRain || 0;
     const ytdRainDeparture = climate.ytdRainDeparture || 0;
@@ -52,22 +52,26 @@ async function loadClimateData() {
       );
 
     if (!latestRow) {
-      console.warn("No valid climate observations found.");
-      return;
+      console.warn(
+        "No completed prior-day climate observations in monthlyRows yet; continuing with normals, records, and seasonal data."
+      );
     }
 
-    const yesterdayDate = latestRow[0];
+    const yesterdayDate = latestRow ? latestRow[0] : "--";
+	
+	const yesterdayDate =
+	   climate.yesterdayMetrics?.date || (latestRow ? latestRow[0] : "--");
 
     const yesterdayHigh =
-      latestRow[1] !== "M" && latestRow[1] !== ""
+      latestRow && latestRow[1] !== "M" && latestRow[1] !== ""
         ? parseFloat(latestRow[1])
         : null;
     const yesterdayLow =
-      latestRow[2] !== "M" && latestRow[2] !== ""
+      latestRow && latestRow[2] !== "M" && latestRow[2] !== ""
         ? parseFloat(latestRow[2])
         : null;
     const yesterdayRain =
-      latestRow[3] !== "M" && latestRow[3] !== "T"
+      latestRow && latestRow[3] !== "M" && latestRow[3] !== "T"
         ? parseFloat(latestRow[3]) || 0
         : 0;
 
@@ -248,16 +252,22 @@ async function loadClimateData() {
       1
     )} mm/day</span>`;
 
-    document.getElementById("climate-max-temp").innerHTML = `${maxTemp.toFixed(
-      0
-    )}°F<br><span class="metric">${(((maxTemp - 32) * 5) / 9).toFixed(
-      1
-    )}°C</span><span class="metric">${maxTempDate}</span>`;
-    document.getElementById("climate-min-temp").innerHTML = `${minTemp.toFixed(
-      0
-    )}°F<br><span class="metric">${(((minTemp - 32) * 5) / 9).toFixed(
-      1
-    )}°C</span><span class="metric">${minTempDate}</span>`;
+    document.getElementById("climate-max-temp").innerHTML =
+      maxTemp !== -999
+        ? `${maxTemp.toFixed(0)}°F<br><span class="metric">${(
+            ((maxTemp - 32) * 5) /
+            9
+          ).toFixed(1)}°C</span><span class="metric">${maxTempDate}</span>`
+        : "--";
+
+    document.getElementById("climate-min-temp").innerHTML =
+      minTemp !== 999
+        ? `${minTemp.toFixed(0)}°F<br><span class="metric">${(
+            ((minTemp - 32) * 5) /
+            9
+          ).toFixed(1)}°C</span><span class="metric">${minTempDate}</span>`
+        : "--";
+
     document.getElementById("climate-avg-high").innerHTML = `${avgHigh.toFixed(
       1
     )}°F<br><span class="metric">${(((avgHigh - 32) * 5) / 9).toFixed(
@@ -505,20 +515,24 @@ async function loadClimateData() {
     // ==================================================
     // FIX OBS PERIOD LAYOUT
     // ==================================================
-    let periodEndRow = monthlyRows[monthlyRows.length - 1];
-    if (periodEndRow && (periodEndRow[1] === "M" || periodEndRow[2] === "M")) {
-      periodEndRow = monthlyRows[monthlyRows.length - 2] || periodEndRow;
-    }
+    if (monthlyRows.length > 0) {
+      let periodEndRow = monthlyRows[monthlyRows.length - 1];
+      if (periodEndRow && (periodEndRow[1] === "M" || periodEndRow[2] === "M")) {
+        periodEndRow = monthlyRows[monthlyRows.length - 2] || periodEndRow;
+      }
 
-    const startDateStr = monthlyRows[0][0];
-    const endDateStr = periodEndRow[0];
+      const startDateStr = monthlyRows[0][0];
+      const endDateStr = periodEndRow ? periodEndRow[0] : startDateStr;
 
-    if (startDateStr === endDateStr) {
-      document.getElementById("climate-period").innerHTML = startDateStr;
+      if (startDateStr === endDateStr) {
+        document.getElementById("climate-period").innerHTML = startDateStr;
+      } else {
+        document.getElementById(
+          "climate-period"
+        ).innerHTML = `${startDateStr} <span style="opacity: 0.6; font-size: 0.95em;">through</span> ${endDateStr}`;
+      }
     } else {
-      document.getElementById(
-        "climate-period"
-      ).innerHTML = `${startDateStr} <span style="opacity: 0.6; font-size: 0.95em;">through</span> ${endDateStr}`;
+      document.getElementById("climate-period").innerHTML = "--";
     }
 
     document.getElementById("climate-update").textContent =
